@@ -223,7 +223,7 @@ footer a{color:#3c5a9e}
 <p class="note">天気による補正も、少しだけ加えています。雨の日は、降水確率に応じて折りたたみ傘と撥水の備えを足します。雪の日は傘ではなく、防寒の小物と、滑りにくい足元を優先します。晴れて暑い日にはUV対策を、気象庁が「やや強く」以上の風を予報する日には、防風素材の羽織をすすめます。昼と朝晩の体感差が大きい日は、脱ぎ着できる重ね着を一枚足してください。</p>
 <p class="note">学生（中学生・高校生）については、平日は制服を前提に、制服の上と下に足す防寒と雨の備えを示し、休日は私服のコーデを出します。60代・70代以上の方には、軽さ、前開きの着やすさ、滑りにくい靴底など、無理のないことを優先しました。</p>
 <p class="note">天気データは、気象庁（https://www.jma.go.jp）の天気予報を使用しています。当日の気温は、その日の発表の中で気象庁が発表した値を表示します（夕方の発表に当日の気温が含まれない場合は、その日の早い時間の発表の値を引き継いで表示します）。</p>
-<p class="note">天気データは、気象庁の予報を主に用いています。値が取得できないときや、予報のあいだに不整合があるときは、Open-Meteo の値で代替します。</p>
+<p class="note">天気データは、気象庁の発表によっています。発表に含まれない項目や、取得できない項目については、ほかの値で補うことはせず、表示しないことがあります。</p>
 </section>
 </main>
 <footer>
@@ -408,7 +408,7 @@ let tseg="";if(w.tmax!=null)tseg+="　<b class=\"tx\">"+Math.round(w.tmax)+"<spa
 let html='<p class="wxline">今日：'+wico+' <b><span class="sym">'+wtxt+'</span></b>'+tseg+'</p>';
 
 let side="";if(w.wind){const tk=w.wind.split("　");side="風："+tk[0];for(let i=1;i<tk.length;i++){side+=(tk[i]==="では"?"":"<span class=\"hsp\"></span>")+tk[i];}}document.getElementById("dWxSide").innerHTML=side;
-const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent=(w.tsrc==="om")?("Open-Meteo "+(w.omTxt||"")):(w.tsrc==="mix")?("気象庁 "+(w.issuedTxt||"")):(w.issuedTxt?("気象庁 "+w.issuedTxt):"");if(se1)se1.style.display=(w.issuedTxt||w.tsrc==="om")?"":"none";updateRefreshState();
+const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent=w.issuedTxt?("気象庁 "+w.issuedTxt):"";if(se1)se1.style.display=w.issuedTxt?"":"none";updateRefreshState();
 if(w.label2){const wi2=LABELWX[w.label2]||"🌡️";let tseg2="";if(w.tmax2!=null)tseg2+="　<b class=\"tx\">"+Math.round(w.tmax2)+"<span class=\"sym\">℃</span></b>";if(w.tmin2!=null)tseg2+="<span class=\"hsp\"></span><b class=\"tn\">"+Math.round(w.tmin2)+"<span class=\"sym\">℃</span></b>";if(w.pop2!=null)tseg2+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop2)+"<span class=\"sym\">%</span></span>";html+='<p class="wxline">明日：'+wi2+' <b><span class="sym">'+w.label2+'</span></b>'+tseg2+'</p>';}
 wxEl.innerHTML=html;
 }
@@ -533,12 +533,7 @@ if(A1){const dp=today.split("-").map(Number);const yst=new Date(Date.UTC(dp[0],d
 s1.timeDefines.forEach(function(td,i){const sd=dstr(td);const hr=parseInt(td.slice(11,13),10);if(sd===today||(sd===yst&&hr===18)){const v=parseInt(A1.pops[i],10);if(!isNaN(v)&&(pop==null||v>pop))pop=v;}if(sd===tmr){const v2=parseInt(A1.pops[i],10);if(!isNaN(v2)&&(pop2==null||v2>pop2))pop2=v2;}});}
 const wind=(A0.winds&&A0.winds[0])?shortWind(A0.winds[0]):"";
 const entry={issuedMs:issued.getTime(),issuedTxt:issued.getDate()+"日"+issued.getHours()+"時",label:jmaLabel(A0.weatherCodes[0],A0.weathers?A0.weathers[0]:""),tmax:fTmax,tmin:fTmin,pop:pop,wind:wind,label2:A0.weatherCodes[1]?jmaLabel(A0.weatherCodes[1],A0.weathers?A0.weathers[1]:""):null,tmax2:tmax2,tmin2:tmin2,pop2:pop2};
-if((fTmax==null||fTmin==null||tmin2==null||tmax2==null)&&c.lat!=null){
-fetch("https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+"&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=3",{cache:"no-store"}).then(function(r){return r.json();}).then(function(o){
-try{let filled=0;const di=o.daily.time.indexOf(today);if(di>=0){if(entry.tmax==null){entry.tmax=Math.round(o.daily.temperature_2m_max[di]);filled++;}if(entry.tmin==null){entry.tmin=Math.round(o.daily.temperature_2m_min[di]);filled++;}}const dj=o.daily.time.indexOf(tmr);if(dj>=0){if(entry.tmax2==null)entry.tmax2=Math.round(o.daily.temperature_2m_max[dj]);if(entry.tmin2==null)entry.tmin2=Math.round(o.daily.temperature_2m_min[dj]);}if(filled){entry.tsrc=(filled>=2)?"om":"mix";const nd=new Date();entry.omTxt=nd.getDate()+"日"+nd.getHours()+"時";}}catch(e){}
 wxData[c.id]=entry;render();
-}).catch(function(){wxData[c.id]=entry;render();});
-}else{wxData[c.id]=entry;render();}
 }).catch(function(){if(!Object.keys(wxData).length)wxFailed=true;render();});
 });
 }
