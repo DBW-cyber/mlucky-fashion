@@ -220,7 +220,7 @@ footer a{color:#3c5a9e}
 <p style="margin-top:12px">The pieces paired with each outfit are gathered from the season's trends. At the start of each season, we quietly compare the seasonal proposals of major apparel brands with the coverage of leading fashion media, and collect only what appears in both. That collection is the season's item pool. From it, we prefer the pieces that suit the day's temperature band. (Items marked "Trending" in small type are this season's trending pieces.) Items are listed by product name only; no maker or brand names are attached.</p>
 <p class="note">Small corrections are made for the weather. On rainy days, a folding umbrella and water-repellent pieces are added according to the chance of rain. On snowy days, warm accessories and shoes that do not slip come before an umbrella. On hot, sunny days, UV care is added; on days with strong wind, a windproof outer layer is suggested. When the feel of the day changes greatly between midday and morning or evening, please add one layer you can take off and put on.</p>
 <p class="note">For students (middle school and high school), school days show practical layers over everyday school clothes, with add-ons for cold and rain; days off show regular outfits. For readers in their 60s and beyond, we put comfort first: light weight, front openings that are easy to manage, and soles that do not slip.</p>
-<p class="note">Weather data comes from Open-Meteo (https://open-meteo.com), a public weather service, and is refreshed several times a day for each city.</p>
+<p class="note">Weather data comes from the National Weather Service (https://www.weather.gov), part of the National Oceanic and Atmospheric Administration (NOAA), and is refreshed several times a day for each city.</p>
 <p class="note">Map: "Blank Map of United States With Borders of States" via Wikimedia Commons, CC BY-SA 4.0, cropped to the mainland.</p>
 </section>
 </main>
@@ -402,7 +402,7 @@ let tseg="";if(w.tmax!=null)tseg+="　<b class=\"tx\">"+F(w.tmax)+"<span class=\
 let html='<p class="wxline">Today: '+wico+' <b><span class="sym">'+wtxt+'</span></b>'+tseg+'</p>';
 
 let side="";if(w.wind){side="Wind: "+w.wind;}document.getElementById("dWxSide").innerHTML=side;
-const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent="Open-Meteo "+(w.issuedTxt||"");if(se1)se1.style.display=w.issuedTxt?"":"none";updateRefreshState();
+const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent="NWS "+(w.issuedTxt||"");if(se1)se1.style.display=w.issuedTxt?"":"none";updateRefreshState();
 if(w.label2){const wi2=LABELWX[w.label2]||"🌡️";let tseg2="";if(w.tmax2!=null)tseg2+="　<b class=\"tx\">"+F(w.tmax2)+"<span class=\"sym\">°F</span></b>";if(w.tmin2!=null)tseg2+="<span class=\"hsp\"></span><b class=\"tn\">"+F(w.tmin2)+"<span class=\"sym\">°F</span></b>";if(w.pop2!=null)tseg2+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop2)+"<span class=\"sym\">%</span></span>";html+='<p class="wxline">Tomorrow: '+wi2+' <b><span class="sym">'+w.label2+'</span></b>'+tseg2+'</p>';}
 wxEl.innerHTML=html;
 }
@@ -478,24 +478,57 @@ g.style.transform="translateX("+dx+"px)";
 window.addEventListener("resize",()=>alignGender());
 window.addEventListener("load",()=>alignGender());
 function loadWx(){
-fetch("wxdata-us.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("wxdata");return r.json();}).then(function(d){
+fetch("../wxdata-us.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("wxdata");return r.json();}).then(function(d){
 if(!d||!d.cities)throw new Error("wxdata");
 let n=0;CITIES.forEach(function(c){if(d.cities[c.id]){wxData[c.id]=d.cities[c.id];n++;}});
 if(!n)throw new Error("wxdata");
 render();
-}).catch(function(){fetchWxOM();});
+}).catch(function(){fetchWxNWS();});
 }
-const WMO_L={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",56:"Drizzle",57:"Drizzle",61:"Rain",63:"Rain",65:"Rain",66:"Rain",67:"Rain",71:"Snow",73:"Snow",75:"Snow",77:"Snow",80:"Showers",81:"Showers",82:"Showers",85:"Snow",86:"Snow",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
-const DIRS8=["N","NE","E","SE","S","SW","W","NW"];
-function windTextUS(deg,kmh){if(deg==null||kmh==null)return "";const mph=Math.round(kmh*0.621371);const d=DIRS8[Math.floor(((deg%360)+22.5)/45)%8];const st=mph>=18?"strong":(mph>=10?"moderate":"light");return d+" wind, "+st+" ("+mph+" mph)";}
-function fetchWxOM(){
+function nwsLabel(sf){
+const t=(sf||"").toLowerCase();
+if(t.indexOf("thunderstorm")>=0)return "Thunderstorm";
+if(t.indexOf("snow")>=0||t.indexOf("blizzard")>=0||t.indexOf("flurries")>=0||t.indexOf("sleet")>=0||t.indexOf("wintry")>=0)return "Snow";
+if(t.indexOf("freezing rain")>=0||t.indexOf("ice")>=0)return "Rain";
+if(t.indexOf("drizzle")>=0)return "Drizzle";
+if(t.indexOf("showers")>=0)return "Showers";
+if(t.indexOf("rain")>=0)return "Rain";
+if(t.indexOf("fog")>=0||t.indexOf("haze")>=0||t.indexOf("smoke")>=0)return "Fog";
+if(t.indexOf("mostly sunny")>=0||t.indexOf("mostly clear")>=0)return "Mostly clear";
+if(t.indexOf("partly")>=0)return "Partly cloudy";
+if(t.indexOf("mostly cloudy")>=0)return "Cloudy";
+if(t.indexOf("sunny")>=0||t.indexOf("clear")>=0)return "Clear";
+return "Cloudy";
+}
+function nwsWind(dir,speed){
+const m=/\d+/g;let mx=null,v;while((v=m.exec(speed||""))!==null){const n=parseInt(v[0],10);if(mx==null||n>mx)mx=n;}
+const d=(dir||"").trim();
+if(!d||mx==null)return "";
+const st=mx>=18?"strong":(mx>=10?"moderate":"light");
+return d+" wind, "+st+" ("+mx+" mph)";
+}
+function f2c(f){return f==null?null:Math.round((f-32)*5/9);}
+function fetchWxNWS(){
 CITIES.forEach(function(c){
-fetch("https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant&timezone="+encodeURIComponent(c.tz)+"&forecast_days=3",{cache:"no-store",signal:(window.AbortSignal&&AbortSignal.timeout)?AbortSignal.timeout(8000):undefined}).then(function(r){return r.json();}).then(function(j){
-const d=j.daily;if(!d)return;
-const gi=function(k,i){const v=(d[k]||[])[i];return v==null?null:v;};
-const ri=function(k,i){const v=gi(k,i);return v==null?null:Math.round(v);};
-wxData[c.id]={issuedMs:Date.now(),issuedTxt:new Date().toLocaleString("en-US",{timeZone:c.tz,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),label:WMO_L[gi("weather_code",0)]||"Cloudy",label2:WMO_L[gi("weather_code",1)]||null,tmax:ri("temperature_2m_max",0),tmin:ri("temperature_2m_min",0),tmax2:ri("temperature_2m_max",1),tmin2:ri("temperature_2m_min",1),pop:ri("precipitation_probability_max",0),pop2:ri("precipitation_probability_max",1),wind:windTextUS(gi("wind_direction_10m_dominant",0),gi("wind_speed_10m_max",0)),tsrc:"om"};
+const H={headers:{"Accept":"application/geo+json"}};
+fetch("https://api.weather.gov/points/"+c.lat+","+c.lon,H).then(function(r){return r.json();}).then(function(p){
+const pr=p.properties;if(!pr||!pr.forecast)throw new Error("nws points");
+return Promise.all([fetch(pr.forecast,H).then(function(r){return r.json();}),fetch(pr.forecastHourly,H).then(function(r){return r.json();})]).then(function(res){
+const fp=res[0].properties,hp=res[1].properties;if(!fp||!fp.periods)throw new Error("nws forecast");
+const periods=fp.periods;
+const today=new Date().toLocaleDateString("en-CA",{timeZone:c.tz});
+const dplus=function(ds,off){const d=new Date(ds+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+off);return d.toISOString().slice(0,10);};
+const tmr=dplus(today,1);
+const pdate=function(pp){return (pp.startTime||"").slice(0,10);};
+const dayP=function(ds){for(let i=0;i<periods.length;i++){if(periods[i].isDaytime&&pdate(periods[i])===ds)return periods[i];}return null;};
+const nightP=function(ds){for(let i=0;i<periods.length;i++){if(!periods[i].isDaytime&&pdate(periods[i])===ds)return periods[i];}return null;};
+const popFor=function(ds){let mx=null;((hp&&hp.periods)||[]).forEach(function(pp){if(pdate(pp)===ds){const v=pp.probabilityOfPrecipitation?pp.probabilityOfPrecipitation.value:null;if(v!=null&&(mx==null||v>mx))mx=v;}});[dayP(ds),nightP(ds)].forEach(function(pp){if(pp&&pp.probabilityOfPrecipitation){const v=pp.probabilityOfPrecipitation.value;if(v!=null&&(mx==null||v>mx))mx=v;}});return mx;};
+const d0=dayP(today),n0=nightP(today),d1=dayP(tmr),n1=nightP(tmr);
+const rep=d0||n0||periods[0];
+const gen=fp.generatedAt?new Date(fp.generatedAt):new Date();
+wxData[c.id]={issuedMs:gen.getTime(),issuedTxt:gen.toLocaleString("en-US",{timeZone:c.tz,month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}),localDate:today,label:nwsLabel((d0||n0||periods[0]).shortForecast),label2:(d1||n1)?nwsLabel((d1||n1).shortForecast):null,tmax:f2c(d0?d0.temperature:null),tmin:f2c(n0?n0.temperature:null),tmax2:f2c(d1?d1.temperature:null),tmin2:f2c(n1?n1.temperature:null),pop:popFor(today),pop2:popFor(tmr),wind:rep?nwsWind(rep.windDirection,rep.windSpeed):"",tsrc:"nws"};
 render();
+});
 }).catch(function(){if(!Object.keys(wxData).length)wxFailed=true;render();});
 });
 }
@@ -505,7 +538,7 @@ document.querySelectorAll("#ageChips .chip,#ageTop .chip").forEach(c=>c.addEvent
 buildMap();buildGallery();render();loadWx();
 const wxRbtn=document.getElementById("wxRefresh");
 function wxRefreshState(){if(!wxRbtn)return false;const last=+localStorage.getItem("mlucky_fashion_us_last_refresh")||0;const ok=Date.now()-last>=3600000;wxRbtn.style.opacity=ok?"1":".35";wxRbtn.style.pointerEvents=ok?"auto":"none";return ok;}
-if(wxRbtn){wxRbtn.addEventListener("click",function(){if(wxRbtn.classList.contains("fresh"))return;if(!wxRefreshState())return;localStorage.setItem("mlucky_fashion_us_last_refresh",String(Date.now()));wxRefreshState();wxRbtn.classList.add("spin");fetchWxOM();setTimeout(function(){wxRbtn.classList.remove("spin");},1600);});wxRefreshState();}
+if(wxRbtn){wxRbtn.addEventListener("click",function(){if(wxRbtn.classList.contains("fresh"))return;if(!wxRefreshState())return;localStorage.setItem("mlucky_fashion_us_last_refresh",String(Date.now()));wxRefreshState();wxRbtn.classList.add("spin");fetchWxNWS();setTimeout(function(){wxRbtn.classList.remove("spin");},1600);});wxRefreshState();}
 </script>
 <script>document.getElementById('rgnJP').addEventListener('click',function(){try{localStorage.setItem('mlucky_fashion_region','jp');}catch(e){}location.href='../';});</script>
 </body>
