@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T11:08:00+09:00",
+ "generatedAt": "2026-11-29T11:54:09+09:00",
  "date": "2026-11-29",
  "cities": {
   "sapporo": {
@@ -8,14 +8,13 @@
    "label": "雪",
    "label2": "にわか雨",
    "tmax": 5,
-   "tmin": -3,
+   "tmin": null,
    "tmax2": 7,
    "tmin2": -1,
    "pop": 30,
    "pop2": 50,
    "wind": "北西の風　やや強く　後　西の風",
-   "tsrc": "mix",
-   "omTxt": "29日11時"
+   "tsrc": "jma"
   },
   "sendai": {
    "issuedMs": 1795917600000,
