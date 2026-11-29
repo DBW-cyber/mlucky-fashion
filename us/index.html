@@ -344,7 +344,7 @@ const el=document.getElementById("wxb-"+c.id); if(!el)return;
 const w=wxData[c.id];
 if(!w){el.textContent="";return;}
 const ic=LABELWX[w.label]||"";
-let bt=ic;if(w.tmax!=null){bt+=" <span class=\"tx\">"+F(w.tmax)+"</span>";if(w.tmin!=null)bt+=" <span class=\"tn\">"+F(w.tmin)+"</span>";}if(w.pop!=null)bt+=" <span class=\"tp\">"+Math.round(w.pop)+"<span class=\"sym\">%</span></span>";el.innerHTML=bt;
+let bt=ic;bt+=" <span class=\"tx\">"+(w.tmax!=null?F(w.tmax):"…")+"</span>";bt+=" <span class=\"tn\">"+(w.tmin!=null?F(w.tmin):"…")+"</span>";if(w.pop!=null)bt+=" <span class=\"tp\">"+Math.round(w.pop)+"<span class=\"sym\">%</span></span>";el.innerHTML=bt;
 });
 }
 const MKBG={seattle:"#a4d0f2",denver:"#9ecbef",newyork:"#97c7ed",chicago:"#92c4ea",miami:"#a9d1f1",losangeles:"#9dc9ec",houston:"#b2d8f6",phoenix:"#aad0f1"};
@@ -398,12 +398,12 @@ const band=hasWx?bandOf(w.tmax!=null?w.tmax:(w.tmax2!=null?w.tmax2:15)):FALLBACK
 if(!hasWx){wxEl.innerHTML='<p class="note">Loading weather…</p>';document.getElementById("dWxSide").textContent="";const se0=document.getElementById("wxSrc");if(se0)se0.style.display="none";}
 else{
 const wtxt=w.label;const wico=LABELWX[w.label]||"🌡️";
-let tseg="";if(w.tmax!=null)tseg+="　<b class=\"tx\">"+F(w.tmax)+"<span class=\"sym\">°F</span></b>";if(w.tmin!=null)tseg+="<span class=\"hsp\"></span><b class=\"tn\">"+F(w.tmin)+"<span class=\"sym\">°F</span></b>";if(w.pop!=null)tseg+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop)+"<span class=\"sym\">%</span></span>";
+let tseg="";tseg+="　<b class=\"tx\">"+(w.tmax!=null?F(w.tmax)+"<span class=\"sym\">°F</span>":"…")+"</b>";tseg+="<span class=\"hsp\"></span><b class=\"tn\">"+(w.tmin!=null?F(w.tmin)+"<span class=\"sym\">°F</span>":"…")+"</b>";if(w.pop!=null)tseg+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop)+"<span class=\"sym\">%</span></span>";
 let html='<p class="wxline">Today: '+wico+' <b><span class="sym">'+wtxt+'</span></b>'+tseg+'</p>';
 
 let side="";if(w.wind){side="Wind: "+w.wind;}document.getElementById("dWxSide").innerHTML=side;
 const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent="NWS "+(w.issuedTxt||"");if(se1)se1.style.display=w.issuedTxt?"":"none";updateRefreshState();
-if(w.label2){const wi2=LABELWX[w.label2]||"🌡️";let tseg2="";if(w.tmax2!=null)tseg2+="　<b class=\"tx\">"+F(w.tmax2)+"<span class=\"sym\">°F</span></b>";if(w.tmin2!=null)tseg2+="<span class=\"hsp\"></span><b class=\"tn\">"+F(w.tmin2)+"<span class=\"sym\">°F</span></b>";if(w.pop2!=null)tseg2+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop2)+"<span class=\"sym\">%</span></span>";html+='<p class="wxline">Tomorrow: '+wi2+' <b><span class="sym">'+w.label2+'</span></b>'+tseg2+'</p>';}
+if(w.label2){const wi2=LABELWX[w.label2]||"🌡️";let tseg2="";tseg2+="　<b class=\"tx\">"+(w.tmax2!=null?F(w.tmax2)+"<span class=\"sym\">°F</span>":"…")+"</b>";tseg2+="<span class=\"hsp\"></span><b class=\"tn\">"+(w.tmin2!=null?F(w.tmin2)+"<span class=\"sym\">°F</span>":"…")+"</b>";if(w.pop2!=null)tseg2+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop2)+"<span class=\"sym\">%</span></span>";html+='<p class="wxline">Tomorrow: '+wi2+' <b><span class="sym">'+w.label2+'</span></b>'+tseg2+'</p>';}
 wxEl.innerHTML=html;
 }
 document.getElementById("dBand").innerHTML=BANDS[band].name+((hasWx&&w.tmax!=null)?(" (high <span class=\"tx\">"+F(w.tmax)+"<span class=\"sym\">°F</span></span>)"):" (seasonal guide)");
