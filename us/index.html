@@ -4,10 +4,22 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MLucky Today's Winning Outfit | An outfit that won't lose to the weather</title>
-<meta name="description" content="Pick your city on the US map to see its weather and a recommended outfit with a full-body photo and product names. Your settings are saved only on this device.">
+<title>SUN RAIN FASHION | An outfit that won't lose to the weather</title>
+<meta name="description" content="Pick your city to see its weather and a recommended outfit with a full-body photo and product names. Your settings are saved only on this device.">
 <link rel="canonical" href="https://dbw-cyber.github.io/mlucky-fashion/us/">
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SRF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SUN RAIN FASHION | An outfit that won't lose to the weather">
+<meta property="og:description" content="Pick your city to see its weather and a recommended outfit with a full-body photo and product names.">
+<meta property="og:url" content="https://dbw-cyber.github.io/mlucky-fashion/us/">
+<meta property="og:image" content="https://dbw-cyber.github.io/mlucky-fashion/assets/tokyo.webp">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PR83154RCY"></script>
 <script>
@@ -16,18 +28,6 @@
   gtag('js', new Date());
   gtag('config', 'G-PR83154RCY');
 </script>
-<meta name="theme-color" content="#ffffff">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Outfit Winner">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MLucky Today's Winning Outfit | An outfit that won't lose to the weather">
-<meta property="og:description" content="Pick your city on the US map to see its weather and a recommended outfit with a full-body photo and product names.">
-<meta property="og:url" content="https://dbw-cyber.github.io/mlucky-fashion/us/">
-<meta property="og:image" content="https://dbw-cyber.github.io/mlucky-fashion/assets/tokyo.webp">
-<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -54,7 +54,6 @@ main{max-width:680px;margin:0 auto;padding:10px 12px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;gap:1.46cqw;margin:3px 0 2px;margin:.88cqw 0 .58cqw}
 .chip{border:1px solid #ccd2e0;background:linear-gradient(180deg,#ffffff,#f2f4f9);color:#22304a;border-radius:999px;padding:2px 9px;padding:.58cqw 2.63cqw;font-size:12.5px;font-size:3.65cqw;cursor:pointer;min-height:26px;min-height:7.6cqw;box-shadow:0 1px 2px rgba(30,40,70,.07)}
 .chip.on{background:#141b31;color:#fff;border-color:#c9a227;box-shadow:0 0 0 2px #c9a227,0 2px 6px rgba(20,27,49,.25)}
-#prefs{padding:10px 12px;container-type:inline-size}
 
 #ageChips,#ageTop{flex-wrap:nowrap;gap:4px;gap:1.17cqw}
 #ageChips{flex:1;justify-content:space-between}
@@ -89,11 +88,12 @@ label.lab{font-size:13px;font-weight:700;color:#5c6478;display:block;margin-top:
 #wxRefresh.spin{animation:wxs .8s linear infinite}
 @keyframes wxs{to{transform:rotate(360deg)}}
 .mapimg{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 12px 32px rgba(31,111,183,.28)}
-.mkbtn{position:absolute;transform:translate(-50%,-50%);width:auto;height:16px;height:4.5cqw;margin-top:1px;background:transparent;border:0;cursor:pointer;padding:0 5px;padding:0 1.5cqw;z-index:3;line-height:0}
+.mkbtn{position:absolute;transform:translate(-50%,-50%);width:30px;width:8.5cqw;height:16px;height:4.5cqw;margin-top:1px;background:transparent;border:0;cursor:default;padding:0;z-index:3;line-height:0}
+#mapmk-nagoya{width:36px;width:10.2cqw;height:16px;height:4.5cqw;margin-top:1px}
+#mapmk-kyoto{margin-top:0}
 
-.mkname{position:relative;display:block;font-size:7px;font-size:2cqw;font-weight:900;color:#ffffff;letter-spacing:.02em;line-height:4.5cqw;padding:0;white-space:nowrap;pointer-events:none}
+.mkname{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:7px;font-size:2cqw;font-weight:900;color:#ffffff;letter-spacing:.05em;line-height:1.3;padding:0 2px;border-radius:2px;white-space:nowrap;pointer-events:none}
 .tapring{display:none;position:absolute;inset:0;border-radius:999px;border:2.5px solid #c9a227;border-width:.72cqw;background:transparent;box-shadow:0 0 0 3px rgba(201,162,39,.25),0 0 14px rgba(201,162,39,.5);box-shadow:0 0 0 .87cqw rgba(201,162,39,.25),0 0 4cqw rgba(201,162,39,.5)}
-.mkbtn.sel .tapring{display:block}
 .wxbadge{position:absolute;z-index:2;pointer-events:none;background:rgba(255,255,255,.8);border:1px solid rgba(120,140,170,.35);border-radius:999px;padding:0 4px;padding:0 1.16cqw;font-size:9.5px;font-size:2.75cqw;line-height:1.55;color:#22304a;white-space:nowrap;box-shadow:0 1px 3px rgba(31,80,140,.18)}
 .wxbadge:empty{display:none}
 .tx{color:#d92d20}.tn{color:#1c6dd0}.tp{color:#1d4f91;font-size:.88em}
@@ -111,6 +111,7 @@ label.lab{font-size:13px;font-weight:700;color:#5c6478;display:block;margin-top:
 .wxb-lr2{transform:translate(15px,-50%);transform:translate(calc(3cqw + 4px),-50%)}
 .wxb-ll{transform:translate(calc(-100% - 22px),-50%);transform:translate(calc(-100% - 3cqw - 8px),-50%)}
 .wxline{font-size:16.5px;margin:2px 0;line-height:1.3}
+.wxline .tp{white-space:nowrap}
 .wxline b{color:#141b31}
 .wxline b.tx{color:#d92d20}
 .wxline b.tn{color:#1c6dd0}
@@ -159,11 +160,9 @@ footer .sns svg{width:22px;height:22px;fill:#3c5a9e}
 #detail{padding:18px;box-shadow:0 6px 20px rgba(30,40,70,.10)}
 #detail .cityrow h2{font-size:25px}
 #detail .phwrap{margin-top:10px}
-#prefs{box-shadow:none;background:#fbf9f4}
 #mapcard .mapwrap{margin-top:2px}
 
 /* ===== v2: 横滑ピッカー＋写真カルーセル ===== */
-#prefs{padding:12px 10px 8px}
 .prow{display:flex;align-items:center;gap:6px;margin:0 0 8px}
 .prow:last-child{margin-bottom:2px}
 .plab{flex:0 0 30px;font-size:11px;font-weight:700;color:#8a93a8;letter-spacing:.1em;text-align:center;line-height:1.2}
@@ -202,7 +201,6 @@ main{padding:6px 16px 12px}
 .card h2{font-family:var(--serif);text-align:center;font-size:20px;font-weight:600;letter-spacing:.16em;color:#111;margin:0 0 18px}
 #detail{padding:32px 2px;box-shadow:none}
 #detail .cityrow h2{font-family:var(--serif);font-weight:600;letter-spacing:.08em;color:#111}
-#prefs{background:#fff;padding:16px 2px 8px}
 .plab{color:#a6a6a6}
 .witem{background:#fff;border-color:#e2e2e2;color:#9a9a9a;box-shadow:none}
 .witem.near{color:#5f5f5f}
@@ -250,11 +248,11 @@ footer .sns svg{fill:#111}
 .cf{position:relative;flex:1;height:62px;perspective:540px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .cf:active{cursor:grabbing}
 .cfitem{position:absolute;left:50%;top:50%;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #e2e2e2;background:#fff;color:#9a9a9a;border-radius:999px;font-family:inherit;font-size:14.5px;white-space:nowrap;cursor:pointer;padding:0;line-height:1;will-change:transform,opacity}
-#wAge .cfitem{width:124px}
-#wCity .cfitem{width:118px}
+#wAge .cfitem{width:96px}
+#wCity .cfitem{width:80px}
 .cfitem.cur{background:#f7f4ec;color:#111;border:1px solid #3d3d3d;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.12)}
-#wAge .cfitem.cur{font-size:16px}
-#wCity .cfitem.cur{font-size:16px}
+#wAge .cfitem.cur{font-size:18px}
+#wCity .cfitem.cur{font-size:18px}
 .duo{position:relative;flex:1;height:62px}
 .dball{position:absolute;left:4px;top:3px;width:56px;height:56px;border:none;background:none;padding:0;cursor:pointer;border-radius:50%;line-height:0;box-shadow:0 6px 14px rgba(0,0,0,.28);transition:left .38s cubic-bezier(.45,.05,.3,1),top .38s cubic-bezier(.45,.05,.3,1),width .38s cubic-bezier(.45,.05,.3,1),height .38s cubic-bezier(.45,.05,.3,1),opacity .38s,filter .38s}
 .dball img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;pointer-events:none}
@@ -273,29 +271,112 @@ footer .sns svg{fill:#111}
 .prow2 .duo{flex:1 1 0;min-width:0}
 .dball.front{left:calc(50% - 42px)}
 .dball.back{left:calc(50% + 1px)}
+
+/* ===== v8: 写真が選択器（左右=都市／上下=年代）＋性別ボール写真上重畳 ===== */
+.phwrap{position:relative}
+.phwrap .phcar{margin-top:0}
+.phcar{touch-action:pan-x}
+.phslide .citytag{bottom:48px}
+.agetag{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:700;line-height:1.3;color:#3d3d3d;background:transparent;border:1px solid rgba(40,40,40,.55);padding:3px 11px;border-radius:999px;letter-spacing:.06em;pointer-events:none;z-index:4}
+.phduo{position:absolute;right:calc(11% + 4px);bottom:15px;width:104px;height:62px;flex:none;z-index:6}
+.wxhead{position:relative}
+
+.hdduo{position:absolute;right:0;top:0;width:72px;height:48px;margin:0;z-index:5}
+.hdduo .dball{box-shadow:0 4px 9px rgba(0,0,0,.32)}
+.hdduo .dball.front{left:0;top:2px;width:44px;height:44px;box-shadow:0 5px 11px rgba(0,0,0,.35)}
+.hdduo .dball::after{content:none}
+.hdduo .dball.back{left:34px;top:9px;width:32px;height:32px}
+.dball .gsym{position:absolute;left:50%;top:50%;width:58%;height:58%;transform:translate(-50%,-50%);pointer-events:none}
+.phpeek{position:absolute;left:6%;top:2px;width:88%;line-height:0;opacity:0;pointer-events:none;z-index:0}
+.phpeek img{width:100%;height:auto;display:block;border-radius:4px}
+/* ===== v9.2: 縦の覗き見（静止時も上下に隣年代が覗く） ===== */
+.phv{position:relative;overflow:hidden;border-radius:4px;line-height:0;background:#fff}
+.phvstrip{display:flex;flex-direction:column;gap:10px;will-change:transform}
+.phvstrip img{width:100%;height:auto;display:block;aspect-ratio:3/4;border-radius:0}
+.phcar img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+/* ===== v9.4: 縦帯にも白い縫＋隣写真は小さく（v9.6: ぼかし撤去） ===== */
+.phvstrip .phv-t{transform:scale(.94);transform-origin:50% 100%}
+.phvstrip .phv-b{transform:scale(.94);transform-origin:50% 0}
+.phvstrip img.incoming{transform:scale(1);transition:transform .3s ease}
+
+/* ===== v7: トップバー刷新（漢堡＋明朝刊头＋Edition＋検索／金accentで差異化） ===== */
+body{overflow-x:clip}
+header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:none;border-radius:0;border-bottom:2px solid #c9a227;padding:0 16px;margin:0 auto;width:100%;max-width:680px;text-align:left;overflow:visible}
+.hdbar{display:flex;align-items:center;gap:4px;padding:11px 0 9px}
+.hdbrand{flex:1;min-width:0;text-align:center}
+.hdbrand h1{font-family:Georgia,'Times New Roman',Times,serif;font-size:20px;font-weight:700;letter-spacing:.2em;line-height:1.2;margin:0;position:static;text-shadow:none;text-transform:uppercase;white-space:nowrap}
+.hdtag{margin:2px 0 0;font-size:11px;color:#777;letter-spacing:.1em;position:static;text-shadow:none;white-space:nowrap}
+.hdicon{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;cursor:pointer;padding:0}
+.hdicon:active{background:#f7f2df}
+.hdright{flex:none;display:flex;align-items:center}
+.hded{position:relative}
+.hdedbtn{background:none;border:0;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#111;padding:9px 3px;white-space:nowrap}
+.hdcaret{color:#b8860b;font-size:9px}
+.hdedmenu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #e3dcc4;box-shadow:0 12px 30px rgba(40,35,10,.16);min-width:172px;z-index:330;padding:5px}
+.hdedopt{display:block;width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:13.5px;color:#111;padding:9px 10px;cursor:pointer}
+.hdedopt.cur{color:#b8860b;font-weight:700;box-shadow:inset 2px 0 0 #c9a227}
+.hdedopt:active{background:#faf5e2}
+.hdmenu{border-top:1px solid #f1ecd9;padding:4px 0 10px}
+.hdmenu a{display:block;color:#111;text-decoration:none;font-size:15px;letter-spacing:.05em;padding:10px 6px;border-bottom:1px solid #f5f1e3}
+.hdmenu a:active{color:#b8860b}
+.hdsep{height:1px;background:#e9e0c3;margin:7px 0}
+.hdsearch{border-top:1px solid #f1ecd9;padding:10px 0 12px}
+.hdsearch input{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:1px solid #d9d2ba;border-radius:2px;outline:none;background:#fff;color:#111;-webkit-appearance:none;appearance:none}
+.hdsearch input:focus{border-color:#c9a227;box-shadow:0 0 0 2px rgba(201,162,39,.28)}
+.hdres{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f5f1e3;font-family:inherit;padding:10px 6px;cursor:pointer;color:#111}
+.hdres-cat{flex:none;font-size:10px;font-weight:700;letter-spacing:.14em;color:#b8860b}
+.hdres-tx{font-size:14.5px}
+.hdres-sub{font-size:12px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdnone{margin:8px 6px 2px;font-size:13.5px;color:#999}
+#detail,#trendstrip,#mapcard,#gallerySec,#guideSec{scroll-margin-top:86px}
+@media (max-width:430px){.hdbrand h1{font-size:16px;letter-spacing:.11em}.hdedbtn .edword{display:none}.hdtag{font-size:10px;letter-spacing:.06em}}
 </style>
 </head>
 <body>
 <header>
-<img id="hdrWx" alt="" style="display:none">
-<div class="hdroverlay"></div>
-<div class="brand">MLucky</div>
-<h1>Today's Winning Outfit</h1>
-<p>An outfit that won't lose to the weather, every day</p>
+<div class="hdbar">
+<button type="button" class="hdicon" id="hdMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="hdMenu"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 6.2h18M3 12h18M3 17.8h18" stroke="#111" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg></button>
+<div class="hdbrand">
+<h1>SUN RAIN FASHION</h1>
+<p class="hdtag">An outfit that won't lose to the weather</p>
+</div>
+<div class="hdright">
+<div class="hded">
+<button type="button" class="hdedbtn" id="hdEdBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hdEdMenu">US <span class="edword">EDITION</span> <span class="hdcaret">▾</span></button>
+<div class="hdedmenu" id="hdEdMenu" role="menu" hidden>
+<button type="button" class="hdedopt" data-ed="jp">JP Edition (Japanese)</button>
+<button type="button" class="hdedopt cur" data-ed="us">US Edition</button>
+</div>
+</div>
+<button type="button" class="hdicon" id="hdSearchBtn" aria-label="Search the site" aria-expanded="false" aria-controls="hdSearch"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="#111" stroke-width="1.8"/><path d="M15.8 15.8L21 21" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</div>
+<nav class="hdmenu" id="hdMenu" hidden>
+<a href="#detail">Today's Outfit</a>
+<a href="#trendstrip">This Season's Trending Items</a>
+<a href="#gallerySec">Outfit Gallery</a>
+<a href="#mapcard">Weather Map</a>
+<a href="#guideSec">How Outfits Are Chosen</a>
+<div class="hdsep"></div>
+<a href="https://dbw-cyber.github.io/mlucky-uranai/">MLucky Fortune</a>
+<a href="https://dbw-cyber.github.io/mlucky-remotework/">MLucky Remote Work</a>
+<a href="about.html">About / Advertising</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<div class="hdsearch" id="hdSearch" hidden>
+<input type="search" id="hdSearchInput" placeholder="Search cities, items, outfits" autocomplete="off" aria-label="Search keyword">
+<div class="hdresults" id="hdResults"></div>
+</div>
 </header>
 <main>
-<section class="card" id="prefs">
-<div class="prow2"><div class="cf" id="wAge"><button type="button" class="cfitem" data-v="s60">60s</button><button type="button" class="cfitem" data-v="w50">50s</button><button type="button" class="cfitem" data-v="w30">30s–40s</button><button type="button" class="cfitem" data-v="u20">20s College</button><button type="button" class="cfitem" data-v="hs">High School</button><button type="button" class="cfitem" data-v="jh">Middle School</button></div><div class="duo" id="wGender"><button type="button" class="dball front" data-v="f" aria-label="Women"><img src="../assets/gender-f.webp" alt=""></button><button type="button" class="dball back" data-v="m" aria-label="Men"><img src="../assets/gender-m.webp" alt=""></button></div></div>
-<div class="prow2"><div class="cf" id="wCity"></div><div class="duo" id="wRegion"><button type="button" class="dball front" data-v="us" aria-label="United States"><img src="../assets/flag-us.svg" alt=""></button><button type="button" class="dball back" data-v="jp" aria-label="Japan"><img src="../assets/flag-jp.svg" alt=""></button></div></div>
-</section>
 
 <section class="card" id="detail">
 <p class="eyebrow">Today's Outfit</p>
-<div class="cityrow"><h2 id="dCity">New York</h2><span class="wxside" id="dWxSide"></span></div>
-<div id="dWx"><p class="note">Loading weather…</p></div>
+<div class="wxhead"><div class="cityrow"><h2 id="dCity">New York</h2><span class="wxside" id="dWxSide"></span></div>
+<div id="dWx"><p class="note">Loading weather…</p></div><div class="duo hdduo" id="wGender"><button type="button" class="dball front" data-v="f" aria-label="Women"><img src="../assets/gender-f-pearl.webp" alt=""><svg class="gsym" viewBox="0 0 100 100" fill="none" stroke="rgba(61,61,61,.62)" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="50" cy="38" r="23"/><path d="M50 61v25M37 74h26"/></svg></button><button type="button" class="dball back" data-v="m" aria-label="Men"><img src="../assets/gender-m-pearl.webp" alt=""><svg class="gsym" viewBox="0 0 100 100" fill="none" stroke="rgba(61,61,61,.62)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="43" cy="57" r="23"/><path d="M60 40L85 15M85 15H69M85 15v16"/></svg></button></div></div>
 <p class="note" id="dProxy"></p>
-<div class="phcar" id="phCar"></div>
-<p class="phcap">Photo is illustrative. Slide sideways to switch cities. Adjust to how you feel today.</p>
+<div class="phwrap"><div class="phcar" id="phCar"></div></div>
+<p class="phcap">*AI-generated images used</p>
 <p class="big" id="dTitle" style="margin:12px 0 2px"></p>
 <p style="margin:0"><span class="tag" id="dBand"></span></p>
 <div class="icards" id="dItems"></div>
@@ -309,21 +390,20 @@ footer .sns svg{fill:#111}
 <p class="note" id="tStripNote"></p>
 </section>
 
-<section class="card" id="mapcard">
-<h2>Weather Map</h2>
-<div class="mapwrap" id="mapwrap">
-<div id="jmap"><img class="mapimg" src="assets/usa-map.webp" alt="Map of the United States"><img class="maphand" src="../assets/tap-icon-clear.webp" alt=""><div id="mapNote">* Illustrative map — Your settings are saved only on this device.</div><div id="wxSrc" style="display:none"><span id="wxSrcTxt"></span><button id="wxRefresh" type="button" aria-label="Refresh weather data"><svg viewBox="0 0 24 24" width="9" height="9" fill="#42506b" aria-hidden="true"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button></div></div>
-</div>
-<p class="note" style="margin:8px 0 0">Tap a city to switch the outfit above to that city.</p>
-</section>
-
-<section class="card">
+<section class="card" id="gallerySec">
 <h2>Outfit Gallery by City</h2>
 <p class="note" style="margin-top:0">Signature outfits for the eight cities. Tap a card and the outfit details and map switch to that city.</p>
 <div class="grid" id="gallery"></div>
 </section>
 
-<section class="card">
+<section class="card" id="mapcard">
+<h2>Weather Map</h2>
+<div class="mapwrap" id="mapwrap">
+<div id="jmap"><img class="mapimg" src="assets/usa-map.webp" alt="Map of the United States"><div id="wxSrc" style="display:none"><span id="wxSrcTxt"></span><button id="wxRefresh" type="button" aria-label="Refresh weather data"><svg viewBox="0 0 24 24" width="9" height="9" fill="#42506b" aria-hidden="true"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button></div></div>
+</div>
+</section>
+
+<section class="card" id="guideSec">
 <h2>How outfits are chosen</h2>
 <p>An outfit begins with the day's high. We choose the weight of the outer layer from seven steps. But the cold of morning and evening is a different thing from the warmth of midday, so we look at the low as well. On a day that cools down, dressing one step warmer carries you through without strain.</p>
 <table>
@@ -363,6 +443,7 @@ const CITIES=[
 ];
 const CITY_ORDER=["newyork","losangeles","chicago","houston","phoenix","seattle","denver","miami"];
 const AGE_ORDER=["s60","w50","w30","u20","hs","jh"];
+const AGE_LABEL={s60:"60s",w50:"50s",w30:"30s–40s",u20:"20s",hs:"High School",jh:"Middle School"};
 const PHOTOS={
 seattle:{"f-jh":"../assets/sapporo-f-jh.webp","f-hs":"../assets/sapporo-f-hs.webp","f-u20":"../assets/sapporo-f-young.webp","f-w30":"../assets/sapporo.webp","f-w50":"../assets/sapporo-f-w50.webp","f-s60":"../assets/sapporo-f-s60.webp","f-s70":"../assets/sapporo-f-senior.webp","m-jh":"../assets/sapporo-m-jh.webp","m-hs":"../assets/sapporo-m-hs.webp","m-u20":"../assets/sapporo-m-young.webp","m-w30":"../assets/sapporo-m-adult.webp","m-w50":"../assets/sapporo-m-w50.webp","m-s60":"../assets/sapporo-m-s60.webp","m-s70":"../assets/sapporo-m-senior.webp"},
 denver:{"f-jh":"../assets/sendai-f-jh.webp","f-hs":"../assets/sendai-f-hs.webp","f-u20":"../assets/sendai-f-young.webp","f-w30":"../assets/sendai-f-adult.webp","f-w50":"../assets/sendai-f-w50.webp","f-s60":"../assets/sendai-f-s60.webp","f-s70":"../assets/sendai-f-senior.webp","m-jh":"../assets/sendai-m-jh.webp","m-hs":"../assets/sendai-m-hs.webp","m-u20":"../assets/sendai-m-young.webp","m-w30":"../assets/sendai.webp","m-w50":"../assets/sendai-m-w50.webp","m-s60":"../assets/sendai-m-s60.webp","m-s70":"../assets/sendai-m-senior.webp"},
@@ -375,6 +456,7 @@ phoenix:{"f-jh":"../assets/naha-f-jh.webp","f-hs":"../assets/naha-f-hs.webp","f-
 const BANDPREF={jh:["jh","u20","w30"],hs:["hs","u20","w30"],u20:["u20","w30"],w30:["w30"],w50:["w50","w30","s60"],s60:["s60","s70","w50"],s70:["s70","s60"]};
 function bandFor(c){const m=PHOTOS[c.id]||{};const order=BANDPREF[prefs.age]||["w30"];for(const b of order){if(m[prefs.gender+"-"+b])return b;}return "w30";}
 function photoFor(c){const m=PHOTOS[c.id]||{};return m[prefs.gender+"-"+bandFor(c)]||c.photo;}
+function photoForAge(c,age){const sv=prefs.age;prefs.age=age;const r=photoFor(c);prefs.age=sv;return r;}
 const CAPS={"f-u20":"Neat casual","f-w30":"Polished grown-up casual","f-w50":"Elegant, relaxed grown-up style","f-s60":"Easy, elegant style","f-s70":"Easy, elegant style","f-hs":"School-day outfit","f-jh":"School-day outfit","m-u20":"Fresh casual","m-w30":"Business casual","m-w50":"Calm grown-up casual","m-s60":"Easy, relaxed style","m-s70":"Easy, relaxed style","m-hs":"Neat student style","m-jh":"School-day outfit"};
 function captionFor(c){return CAPS[prefs.gender+"-"+bandFor(c)]||"Neat casual";}
 const BANDS=[
@@ -473,20 +555,20 @@ const p=MAPPOS[c.id]; if(!p) return;
 const b=document.createElement("button");
 b.type="button"; b.className="mkbtn"; b.id="mapmk-"+c.id;
 b.style.left=p[0]+"%"; b.style.top=p[1]+"%";
-b.setAttribute("aria-label","Select "+c.name);
+b.setAttribute("aria-label",c.name);
+
 if(MKBG[c.id]){b.style.background="rgba(20,27,49,.8)";b.style.borderRadius="999px";}
-if(c.id==="phoenix"){b.style.marginTop="11px";}
 b.innerHTML='<span class="tapring"></span><span class="mkname">'+c.name+'</span>';
-b.onclick=function(){ pickCity(c.id); };
 wrap.appendChild(b);
 const dp=WXPOS[c.id]||DOTPOS[c.id];
-if(dp){const s=document.createElement("span");s.className="wxbadge wxb-"+WXSIDE[c.id];s.id="wxb-"+c.id;s.style.left=dp[0]+"%";s.style.top=dp[1]+"%";if(c.id==="phoenix"){s.style.marginTop="10px";}wrap.appendChild(s);}
+if(dp){const s=document.createElement("span");s.className="wxbadge wxb-"+WXSIDE[c.id];s.id="wxb-"+c.id;s.style.left=dp[0]+"%";s.style.top=dp[1]+"%";wrap.appendChild(s);}
 });
 }
 function pickCity(id){prefs.city=id;selectedPref=REPPREF[id];savePrefs();render();}
 function buildGallery(){
 const g=document.getElementById("gallery");
-CITY_ORDER.map(id=>CITIES.find(c=>c.id===id)).filter(Boolean).forEach(c=>{
+const GALORDER=["newyork","losangeles","chicago","houston","phoenix","seattle","denver","miami"];
+GALORDER.map(id=>CITIES.find(c=>c.id===id)).filter(Boolean).forEach(c=>{
 const b=document.createElement("button");
 b.type="button";b.className="gcard";
 b.innerHTML='<span class="phwrap"><img id="gimg-'+c.id+'" src="'+c.photo+'" alt="'+c.name+' outfit photo"></span><div class="gt"><div class="gn" id="gcap-'+c.id+'">'+captionFor(c)+'</div><div class="gs">'+c.name+'</div></div>';
@@ -494,33 +576,58 @@ b.addEventListener("click",()=>{prefs.city=c.id;selectedPref=REPPREF[c.id];saveP
 g.appendChild(b);
 });
 }
-function updateMap(){
-CITIES.forEach(function(c){
-const mk=document.getElementById("mapmk-"+c.id);
-if(mk) mk.classList.toggle("sel",prefs.city===c.id);
-});
+function updateMap(){/* v101: 地図は表示専用（選択ハイライトなし） */}
+/* ===== v100: 継ぎ目通過時はヘッダー文字（都市名・風・今日/明日）の切替を写真確定（carShift の glide 完了）まで保留し、一括で原子的に差し替える ===== */
+let hdrHold=false,hdrStash=null,hdrHoldCity=null,hdrHoldTO=null,seamPick=false;
+function applyHdr(H){
+document.getElementById("dCity").textContent=H.city;
+document.getElementById("dWxSide").innerHTML=H.side;
+document.getElementById("dWx").innerHTML=H.wx;
+document.getElementById("dProxy").textContent=H.proxy;
+}
+function flushHdr(){
+if(hdrHoldTO){clearTimeout(hdrHoldTO);hdrHoldTO=null;}
+hdrHold=false;hdrHoldCity=null;
+if(hdrStash){const s=hdrStash;hdrStash=null;applyHdr(s);alignGenderDuo();}
+}
+function startHdrHold(city){
+hdrHold=true;hdrHoldCity=city;
+if(hdrHoldTO)clearTimeout(hdrHoldTO);
+hdrHoldTO=setTimeout(flushHdr,1600);
+}
+function commitHeader(H){
+if(hdrHold){
+if(seamPick){hdrStash=H;hdrHoldCity=H.cityId;}
+else if(H.cityId===hdrHoldCity){hdrStash=H;}
+else{hdrStash=H;flushHdr();}
+}else{
+applyHdr(H);
+}
+seamPick=false;
 }
 function render(){
 markChips();updateMap();
 const c=CITIES.find(v=>v.id===prefs.city)||CITIES[5];
-document.getElementById("dCity").textContent=c.name;
+let H_city="",H_side="",H_wx="",H_proxy="";
+H_city=c.name;
 updateSlides();
 CITIES.forEach(cc=>{const im=document.getElementById("gimg-"+cc.id);if(im)im.src=photoFor(cc);const cp=document.getElementById("gcap-"+cc.id);if(cp)cp.textContent=captionFor(cc);});
 const repName=REPPREF[c.id];
-document.getElementById("dProxy").textContent=(selectedPref&&repName&&selectedPref!==repName)?("Areas around "+selectedPref+" are shown using the forecast for "+c.name+"."):"";
+H_proxy=(selectedPref&&repName&&selectedPref!==repName)?("Areas around "+selectedPref+" are shown using the forecast for "+c.name+"."):"";
 const w=wxData[c.id];
 const wxEl=document.getElementById("dWx");
 const hasWx=!!w;
 const band=hasWx?bandOf(w.tmax!=null?w.tmax:(w.tmax2!=null?w.tmax2:15)):FALLBACK_BAND[(new Date()).getMonth()];
-if(!hasWx){wxEl.innerHTML='<p class="note">Loading weather…</p>';document.getElementById("dWxSide").textContent="";const se0=document.getElementById("wxSrc");if(se0)se0.style.display="none";}
+if(!hasWx){H_wx='<p class="note">Loading weather…</p>';H_side="";const se0=document.getElementById("wxSrc");if(se0)se0.style.display="none";}
 else{
 const wtxt=w.label;const wico=LABELWX[w.label]||"🌡️";
 let tseg="";tseg+="　<b class=\"tx\">"+(w.tmax!=null?F(w.tmax)+"<span class=\"sym\">°F</span>":"…")+"</b>";tseg+="<span class=\"hsp\"></span><b class=\"tn\">"+(w.tmin!=null?F(w.tmin)+"<span class=\"sym\">°F</span>":"…")+"</b>";if(w.pop!=null)tseg+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop)+"<span class=\"sym\">%</span></span>";
 let html='<p class="wxline">Today: '+wico+' <b><span class="sym">'+wtxt+'</span></b>'+tseg+'</p>';
-let side="";if(w.wind){side="Wind: "+w.wind;}document.getElementById("dWxSide").innerHTML=side;
-const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent="NWS "+(w.issuedTxt||"");if(se1)se1.style.display=w.issuedTxt?"":"none";updateRefreshState();
+
+let side="";if(w.wind){side="Wind: "+w.wind.replace(/\s*\([^)]*\)\s*$/,"");}H_side=side;
+const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent=w.issuedTxt?("NWS "+w.issuedTxt):"";if(se1)se1.style.display=w.issuedTxt?"":"none";updateRefreshState();
 if(w.label2){const wi2=LABELWX[w.label2]||"🌡️";let tseg2="";tseg2+="　<b class=\"tx\">"+(w.tmax2!=null?F(w.tmax2)+"<span class=\"sym\">°F</span>":"…")+"</b>";tseg2+="<span class=\"hsp\"></span><b class=\"tn\">"+(w.tmin2!=null?F(w.tmin2)+"<span class=\"sym\">°F</span>":"…")+"</b>";if(w.pop2!=null)tseg2+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop2)+"<span class=\"sym\">%</span></span>";html+='<p class="wxline">Tomorrow: '+wi2+' <b><span class="sym">'+w.label2+'</span></b>'+tseg2+'</p>';}
-wxEl.innerHTML=html;
+H_wx=html;
 }
 document.getElementById("dBand").innerHTML=BANDS[band].name+((hasWx&&w.tmax!=null)?(" (high <span class=\"tx\">"+F(w.tmax)+"<span class=\"sym\">°F</span></span>)"):" (seasonal guide)");
 let items, title;
@@ -532,7 +639,7 @@ const season=seasonOf(new Date());
 let trendHits=[];
 let poolItems=[];
 if(!studentWeekday){
-const _tm=TREND_META[season];const _now=new Date();poolItems=(_tm&&_now>=new Date(_tm.from+"T00:00:00")&&_now<=new Date(_tm.to+"T23:59:59"))?TREND_POOL[season].filter(p=>band>=p[1]&&band<=p[2]&&(!p[3]||p[3]===prefs.gender)):[]; 
+const _tm=TREND_META[season];const _now=new Date();poolItems=(_tm&&_now>=new Date(_tm.from+"T00:00:00")&&_now<=new Date(_tm.to+"T23:59:59"))?TREND_POOL[season].filter(p=>band>=p[1]&&band<=p[2]&&(!p[3]||p[3]===prefs.gender)):[];
 let appended=0;
 poolItems.forEach(p=>{
 const nm=p[0];
@@ -576,7 +683,9 @@ document.getElementById("dNotes").innerHTML=notes;
 document.getElementById("dTrend").textContent=trendHits.length?("Trending now ("+SEASON_NAME[season]+"): "+trendHits.slice(0,3).join(", ")+". Trending pieces are picked from this season's products."):TREND[band];
 const tsec=document.getElementById("trendstrip");const tstr=document.getElementById("tStrip");
 if(tsec&&tstr){if(poolItems.length){tsec.style.display="";tstr.innerHTML=poolItems.map(function(p){return '<a class="tcard" target="_blank" rel="noopener" href="'+shopURL(p[0])+'">'+'<span class="tname">'+p[0]+'</span><span class="ttag">Trending</span><span class="tgo">Shop ＞</span></a>';}).join("");const tnote=document.getElementById("tStripNote");if(tnote)tnote.textContent="Trending items are chosen from "+TREND_META[season].src+" (reviewed "+TREND_META[season].checked.slice(0,4)+"-"+TREND_META[season].checked.slice(5,7)+").";}else{tsec.style.display="none";}}
+commitHeader({cityId:c.id,city:H_city,side:H_side,wx:H_wx,proxy:H_proxy});
 alignGender();
+alignGenderDuo();
 const hw=document.getElementById("hdrWx");
 const hwd=wxData[prefs.city];
 if(hw&&hwd&&hwd.label){let hf=WXIMG[hwd.label];if(hwd.wind&&hwd.wind.indexOf("strong")>=0&&["Clear","Mostly clear","Partly cloudy","Cloudy","Fog"].indexOf(hwd.label)>=0)hf="wind";if(hf){const hs="../assets/wx/"+hf+".webp?v=4";if(hw.getAttribute("src")!==hs)hw.src=hs;hw.style.display="block";}}
@@ -599,6 +708,18 @@ g.style.transform="translateX("+dx+"px)";
 }
 window.addEventListener("resize",()=>alignGender());
 window.addEventListener("load",()=>alignGender());
+function alignGenderDuo(){
+const duo=document.getElementById("wGender");if(!duo)return;
+const head=duo.parentElement;if(!head)return;
+const name=document.getElementById("dCity");
+if(!name){duo.style.top="0px";return;}
+const hr=head.getBoundingClientRect();
+const nr=name.getBoundingClientRect();
+const target=(nr.top+nr.bottom)/2-hr.top;
+duo.style.top=Math.round(target-duo.offsetHeight/2)+"px";
+}
+window.addEventListener("resize",()=>alignGenderDuo());
+window.addEventListener("load",()=>alignGenderDuo());
 function loadWx(){
 fetch("../wxdata-us.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("wxdata");return r.json();}).then(function(d){
 if(!d||!d.cities)throw new Error("wxdata");
@@ -654,22 +775,27 @@ render();
 }).catch(function(){if(!Object.keys(wxData).length)wxFailed=true;render();});
 });
 }
+/* ===== v2: 横滑ピッカー（年代・性別・都市・地域）＋写真カルーセル ===== */
+/* ===== v4: Coverflow（年代・都市）／3Dボール（性別・地域） ===== */
 function setupCoverflow(el,step,onPick){
 const items=Array.prototype.slice.call(el.querySelectorAll(".cfitem"));
+const n=items.length;
 let pos=0,picked=-1,raf=null,userT=0,drag=null,suppress=false;
 let stepE=step;
 function fitStep(){const w=el.clientWidth||0;if(w>0)stepE=Math.max(44,Math.min(step,Math.round(w*0.30)));}
-function clampP(p){return Math.max(0,Math.min(items.length-1,p));}
+function wrapD(o){o=((o%n)+n)%n;if(o>n/2)o-=n;return o;}
+function curIdx(){return ((Math.round(pos)%n)+n)%n;}
+function normPos(){pos=((pos%n)+n)%n;}
 function paint(){
 fitStep();
 items.forEach(function(it,i){
-const o=i-pos,ao=Math.abs(o);
+const o=wrapD(i-pos),ao=Math.abs(o);
 const ry=Math.max(-72,Math.min(72,-o*52));
 it.style.transform="translate(-50%,-50%) translateX("+(o*stepE)+"px) translateZ("+(-ao*95)+"px) rotateY("+ry+"deg)";
 it.style.opacity=ao>2.9?"0":String(Math.max(0,1-ao*0.30));
 it.style.zIndex=String(60-Math.round(ao*10));
 it.style.visibility=ao>2.9?"hidden":"visible";
-it.classList.toggle("cur",Math.round(pos)===i);
+it.classList.toggle("cur",curIdx()===i);
 });
 }
 function tweenTo(target,dur,fire){
@@ -679,15 +805,15 @@ function fr(t){
 const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
 pos=from+(target-from)*e;paint();
 if(k<1){raf=requestAnimationFrame(fr);}
-else{raf=null;pos=target;paint();if(fire)commit(target);}
+else{raf=null;pos=target;normPos();paint();if(fire)commit(curIdx());}
 }
 raf=requestAnimationFrame(fr);
 }
 function commit(idx){if(idx!==picked){picked=idx;onPick(items[idx].dataset.v);}}
 function goTo(idx,fire){
-idx=Math.max(0,Math.min(items.length-1,idx));
-if(Math.abs(pos-idx)<0.001){pos=idx;paint();if(fire)commit(idx);return;}
-tweenTo(idx,400,fire);
+const target=Math.round(pos)+wrapD(idx-curIdx());
+if(Math.abs(target-pos)<0.001){normPos();paint();if(fire)commit(curIdx());return;}
+tweenTo(target,400,fire);
 }
 el.addEventListener("pointerdown",function(e){
 if(raf){cancelAnimationFrame(raf);raf=null;}
@@ -699,7 +825,7 @@ el.addEventListener("pointermove",function(e){
 if(!drag)return;
 const dx=e.clientX-drag.x;
 if(Math.abs(dx)>5)drag.moved=true;
-if(drag.moved){pos=clampP(drag.pos-dx/stepE);paint();userT=Date.now();}
+if(drag.moved){pos=drag.pos-dx/stepE;paint();userT=Date.now();}
 });
 el.addEventListener("pointerup",function(e){
 if(!drag)return;
@@ -707,16 +833,16 @@ const d=drag;drag=null;userT=Date.now();
 suppress=true;setTimeout(function(){suppress=false;},90);
 if(!d.moved){
 const it=d.hit||(document.elementFromPoint(e.clientX,e.clientY)||{}).closest&&document.elementFromPoint(e.clientX,e.clientY).closest(".cfitem");
-if(it){const i=items.indexOf(it);if(i>=0){if(i===Math.round(pos))commit(i);else goTo(i,true);}}
+if(it){const i=items.indexOf(it);if(i>=0){if(i===curIdx())commit(i);else goTo(i,true);}}
 }else{
-goTo(Math.round(pos),true);
+goTo(curIdx(),true);
 }
 });
-el.addEventListener("pointercancel",function(){if(drag){drag=null;goTo(Math.round(pos),true);}});
+el.addEventListener("pointercancel",function(){if(drag){drag=null;goTo(curIdx(),true);}});
 el.addEventListener("click",function(e){
 if(suppress){e.preventDefault();e.stopPropagation();return;}
 const it=e.target&&e.target.closest?e.target.closest(".cfitem"):null;
-if(it){const i=items.indexOf(it);if(i>=0){if(i===Math.round(pos))commit(i);else goTo(i,true);}}
+if(it){const i=items.indexOf(it);if(i>=0){if(i===curIdx())commit(i);else goTo(i,true);}}
 },true);
 paint();
 return {
@@ -724,10 +850,10 @@ paint:paint,
 syncTo:function(idx,instant){
 if(idx<0||raf)return;
 if(Date.now()-userT<350)return;
-if(Math.round(pos)===idx){picked=idx;paint();return;}
+if(curIdx()===idx){picked=idx;paint();return;}
 picked=idx;
 if(instant){pos=idx;paint();}
-else{tweenTo(idx,380,false);}
+else{const target=Math.round(pos)+wrapD(idx-curIdx());tweenTo(target,380,false);}
 }
 };
 }
@@ -762,40 +888,208 @@ onPick(balls[i].dataset.v);
 paint();
 return {sync:function(idx){if(!busy)cur=idx;paint();}};
 }
-let cfAge=null,cfCity=null,duoGender=null,duoRegion=null;
+let duoGender=null;
 function syncSelectors(instant){
-if(!cfAge)return;
-cfAge.syncTo(AGE_ORDER.indexOf(prefs.age),instant);
-duoGender.sync(prefs.gender==="m"?1:0);
-cfCity.syncTo(CITY_ORDER.indexOf(prefs.city),instant);
-duoRegion.sync(0);
+if(duoGender)duoGender.sync(prefs.gender==="m"?1:0);
 }
 const phCar=document.getElementById("phCar");
-function buildSlides(){CITY_ORDER.forEach(function(id){const c=CITIES.find(function(v){return v.id===id;});const d=document.createElement("div");d.className="phslide";d.dataset.city=id;d.innerHTML='<img src="'+c.photo+'" alt="'+c.name+' outfit photo"><span class="aitag">AI-generated image</span><span class="citytag">'+c.name+'</span>';phCar.appendChild(d);});}
+const CARN=CITY_ORDER.length;
+function carDomCity(j){return ((j-1)%CARN+CARN)%CARN;}
+function buildSlides(){
+const seq=[CITY_ORDER[CARN-1]].concat(CITY_ORDER,[CITY_ORDER[0]]);
+seq.forEach(function(id,ix){
+const c=CITIES.find(function(v){return v.id===id;});
+const d=document.createElement("div");d.className="phslide";d.dataset.city=id;
+if(ix===0||ix===seq.length-1)d.dataset.clone="1";
+d.innerHTML='<div class="phv"><div class="phvstrip"><img class="phv-t" alt="" draggable="false"><img class="phv-m" src="'+c.photo+'" alt="'+c.name+' outfit photo" draggable="false"><img class="phv-b" alt="" draggable="false"></div></div>';
+phCar.appendChild(d);
+});
+requestAnimationFrame(function(){const ci=CITY_ORDER.indexOf(prefs.city);if(ci>=0)carJump(ci+1);});
+}
 function carNearest(){const items=phCar.querySelectorAll(".phslide");if(!items.length)return 0;const cx=phCar.scrollLeft+phCar.clientWidth/2;let bi=0,bd=Infinity;items.forEach(function(it,i){const c=it.offsetLeft+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;bi=i;}});return bi;}
-function carGo(idx,smooth){const it=phCar.querySelectorAll(".phslide")[idx];if(!it)return;phCar._prog=true;const left=it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2;try{phCar.scrollTo({left:Math.max(0,left),behavior:smooth?"smooth":"auto"});}catch(e){phCar.scrollLeft=Math.max(0,left);}clearTimeout(phCar._pt);phCar._pt=setTimeout(function(){phCar._prog=false;},smooth?680:60);}
-function carSync(){if(!phCar||phCar._prog)return;if(Date.now()-(phCar._userT||0)<350)return;const i=CITY_ORDER.indexOf(prefs.city);if(i<0)return;if(carNearest()!==i)carGo(i,true);}
-function updateSlides(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const img=sl.querySelector("img");const src=photoFor(c);if(img.getAttribute("src")!==src)img.src=src;});carSync();}
+function carGo(idx,smooth){const it=phCar.querySelectorAll(".phslide")[idx];if(!it)return;phCar._prog=true;const left=it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2;try{phCar.scrollTo({left:Math.max(0,left),behavior:smooth?"smooth":"auto"});}catch(e){phCar.scrollLeft=Math.max(0,left);}clearTimeout(phCar._pt);phCar._pt=setTimeout(function(){phCar._prog=false;carSync(true);},smooth?680:60);}
+function carJump(idx){const it=phCar.querySelectorAll(".phslide")[idx];if(!it)return;phCar._prog=true;const left=it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2;try{phCar.scrollTo({left:Math.max(0,left),behavior:"auto"});}catch(e){phCar.scrollLeft=Math.max(0,left);}phFocus();clearTimeout(phCar._pt);phCar._pt=setTimeout(function(){phCar._prog=false;},90);}
+function carPeriod(){const items=phCar.querySelectorAll(".phslide");if(items.length<3)return 0;const a=items[1].getBoundingClientRect(),b=items[items.length-1].getBoundingClientRect();return (b.left+b.width/2)-(a.left+a.width/2);}
+function carShift(realIdx,cloneIdx){const items=phCar.querySelectorAll(".phslide");const it=items[realIdx];const per=carPeriod();if(!it||!(per>0)){carJump(realIdx);return;}phCar._prog=true;const shifted=phCar.scrollLeft+(cloneIdx===0?per:-per);const target=Math.max(0,it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2);const prevSnap=phCar.style.scrollSnapType;phCar.style.scrollSnapType="none";try{phCar.scrollTo({left:shifted,behavior:"auto"});}catch(e){phCar.scrollLeft=shifted;}phFocus();const from=phCar.scrollLeft;let done=false;function finish(){if(done)return;done=true;if(phCar._graf)cancelAnimationFrame(phCar._graf);phCar.removeEventListener("pointerdown",cancelGlide);phCar.style.scrollSnapType=prevSnap;phCar._prog=false;carSync(true);}function cancelGlide(){phCar.scrollLeft=target;phFocus();finish();}phCar.addEventListener("pointerdown",cancelGlide);const t0=performance.now(),dur=300;function step(now){if(done)return;const k=Math.min(1,(now-t0)/dur),e=1-(1-k)*(1-k);phCar.scrollLeft=from+(target-from)*e;phFocus();if(k<1)phCar._graf=requestAnimationFrame(step);else finish();}clearTimeout(phCar._pt);phCar._pt=setTimeout(finish,900);phCar._graf=requestAnimationFrame(step);}
+function carSync(force){
+if(!phCar||phCar._prog)return;
+if(hdrHold&&hdrStash){const ciH=CITY_ORDER.indexOf(prefs.city);if(ciH>=0&&carNearest()===ciH+1)flushHdr();}
+if(!force&&Date.now()-(phCar._userT||0)<350)return;
+const ci=CITY_ORDER.indexOf(prefs.city);if(ci<0)return;
+const near=carNearest();
+if(carDomCity(near)===ci){if(near!==ci+1){const nIt=phCar.querySelectorAll(".phslide");if(near===0||near===nIt.length-1)carShift(ci+1,near);else carJump(ci+1);}return;}
+const items=phCar.querySelectorAll(".phslide");const cx=phCar.scrollLeft+phCar.clientWidth/2;let best=-1,bd=Infinity;
+items.forEach(function(it,j){if(carDomCity(j)===ci){const c=it.offsetLeft+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;best=j;}}});
+if(best>=0)carGo(best,true);
+}
+function ageAt(off){const i=AGE_ORDER.indexOf(prefs.age),n=AGE_ORDER.length;return AGE_ORDER[((i+off)%n+n)%n];}
+function layoutV(sl){
+const mid=sl.querySelector(".phv-m"),strip=sl.querySelector(".phvstrip"),box=sl.querySelector(".phv");
+if(!mid||!strip||!box)return;
+const imgH=mid.offsetHeight||Math.round(sl.clientWidth*4/3);
+const peek=Math.max(10,Math.round(imgH*0.075));
+sl._vimgH=imgH;sl._vpeek=peek;sl._vbase=-(imgH-peek);sl._vgap=10;
+box.style.height=(imgH+peek*2+20)+"px";
+strip.style.transform="translateY("+sl._vbase+"px)";
+}
+function layoutAllV(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(layoutV);phFocus();}
+function phFocus(){if(!phCar)return;const cx=phCar.scrollLeft+phCar.clientWidth/2;phCar.querySelectorAll(".phslide").forEach(function(sl){const box=sl.querySelector(".phv");if(!box)return;const c=sl.offsetLeft+sl.offsetWidth/2;const r=Math.min(1,Math.abs(c-cx)/(sl.offsetWidth||1));box.style.transform="scale("+(1-0.06*r).toFixed(3)+")";});}
+function updateSlides(){if(!phCar)return;const aT=ageAt(1),aB=ageAt(-1);phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const t=sl.querySelector(".phv-t"),m=sl.querySelector(".phv-m"),b=sl.querySelector(".phv-b");if(!t||!m||!b)return;const sm=photoFor(c),st=photoForAge(c,aT),sb=photoForAge(c,aB);if(m.getAttribute("src")!==sm)m.src=sm;if(t.getAttribute("src")!==st)t.src=st;if(b.getAttribute("src")!==sb)b.src=sb;layoutV(sl);});decodeSeam();carSync();}
+function decodeSeam(){if(!phCar)return;const first=CITY_ORDER[0],last=CITY_ORDER[CARN-1];phCar.querySelectorAll(".phslide").forEach(function(sl){if(sl.dataset.city!==first&&sl.dataset.city!==last)return;sl.querySelectorAll(".phvstrip img").forEach(function(im){if(!im.decode)return;try{const p=im.decode();if(p&&p.catch)p.catch(function(){});}catch(e){}});});}
 let carT=null;
-phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const id=CITY_ORDER[carNearest()];if(id&&id!==prefs.city)pickCity(id);},140);},{passive:true});
-function refitWheels(){if(cfAge)cfAge.paint();if(cfCity)cfCity.paint();}
+phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const nearH=carNearest();const id=CITY_ORDER[carDomCity(nearH)];if(id&&id!==prefs.city){const nItH=phCar.querySelectorAll(".phslide");if(nearH===0||nearH===nItH.length-1){startHdrHold(id);seamPick=true;}pickCity(id);setTimeout(function(){carSync(true);},80);}else{flushHdr();carSync(true);}},140);},{passive:true});
+let focRaf=false;
+phCar.addEventListener("scroll",function(){if(focRaf)return;focRaf=true;requestAnimationFrame(function(){focRaf=false;phFocus();});},{passive:true});
+function pickAge(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}}
+/* ===== v8/v9.2: 写真の縦スワイプで年代切替（上下=年代・無限循環／静止時も上下に隣年代が覗く帯方式） ===== */
+(function(){
+let g=null,anim=false;
+function curSlide(){const items=phCar.querySelectorAll(".phslide");return items[carNearest()]||null;}
+function stepAge(dir){const i=AGE_ORDER.indexOf(prefs.age);const n=AGE_ORDER.length;pickAge(AGE_ORDER[((i+dir)%n+n)%n]);}
+function stripOf(sl){return sl?sl.querySelector(".phvstrip"):null;}
+function fire(dy){
+const dir=dy<0?-1:1;
+const sl=curSlide(),strip=stripOf(sl);
+if(!sl||!strip){stepAge(dir);return;}
+anim=true;
+const base=sl._vbase||0,imgH=sl._vimgH||Math.round((sl.clientWidth||300)*4/3),gap=sl._vgap||0;
+const target=strip.querySelector(dir<0?".phv-b":".phv-t");
+strip.querySelectorAll("img").forEach(function(im){im.style.transform="";im.style.filter="";});
+if(target)target.classList.add("incoming");
+strip.style.transition="transform .3s ease";
+strip.style.transform="translateY("+(base+dir*(imgH+gap))+"px)";
+setTimeout(function(){
+strip.style.transition="none";
+stepAge(dir);
+if(target)target.classList.remove("incoming");
+strip.style.transform="translateY("+(sl._vbase||0)+"px)";
+void strip.offsetWidth;
+anim=false;
+},305);
+}
+phCar.addEventListener("dragstart",function(e){e.preventDefault();});
+phCar.addEventListener("pointerdown",function(e){
+if(anim)return;
+if(e.pointerType==="mouse"){try{phCar.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();}
+g={id:e.pointerId,x:e.clientX,y:e.clientY,axis:null,fired:false};
+});
+phCar.addEventListener("pointermove",function(e){
+if(!g||e.pointerId!==g.id||g.fired)return;
+const dx=e.clientX-g.x,dy=e.clientY-g.y;
+if(!g.axis){
+if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx))g.axis="v";
+else if(Math.abs(dx)>10)g.axis="h";
+}
+if(g.axis==="v"){
+const sl=curSlide(),strip=stripOf(sl);
+if(sl&&strip){strip.style.transition="none";strip.style.transform="translateY("+((sl._vbase||0)+dy*0.55)+"px)";
+const tI=strip.querySelector(".phv-t"),bI=strip.querySelector(".phv-b");
+[tI,bI].forEach(function(im){if(im){im.style.transform="";im.style.filter="";}});
+const tgt=dy<0?bI:tI;
+if(tgt){const p=Math.min(1,Math.abs(dy)/((sl._vimgH||440)));tgt.style.transform="scale("+(0.94+0.06*p).toFixed(3)+")";}}
+if(Math.abs(dy)>=40){g.fired=true;fire(dy);}
+}
+});
+function endG(){
+if(!g)return;
+const wasV=g.axis==="v"&&!g.fired;
+g=null;
+if(wasV){const sl=curSlide(),strip=stripOf(sl);if(sl&&strip){strip.style.transition="transform .2s ease";strip.style.transform="translateY("+(sl._vbase||0)+"px)";strip.querySelectorAll("img").forEach(function(im){im.style.transform="";im.style.filter="";});setTimeout(function(){strip.style.transition="";},210);}}
+}
+phCar.addEventListener("pointerup",endG);
+phCar.addEventListener("pointercancel",endG);
+let wAcc=0,wT=0,wCool=0;
+phCar.addEventListener("wheel",function(e){
+if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+e.preventDefault();
+const now=Date.now();
+if(anim||now<wCool)return;
+if(now-wT>250)wAcc=0;
+wT=now;wAcc+=e.deltaY;
+if(Math.abs(wAcc)>=50){const d=wAcc>0?-1:1;wAcc=0;wCool=now+450;fire(d);}
+},{passive:false});
+})();
+function refitWheels(){layoutAllV();}
 function buildSelectors(){
-const wc=document.getElementById("wCity");
-CITY_ORDER.forEach(function(id){const c=CITIES.find(function(v){return v.id===id;});const b=document.createElement("button");b.type="button";b.className="cfitem";b.dataset.v=id;b.textContent=c.name;wc.appendChild(b);});
-cfAge=setupCoverflow(document.getElementById("wAge"),60,function(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}});
 duoGender=setupDuo(document.getElementById("wGender"),function(v){if(prefs.gender!==v){prefs.gender=v;savePrefs();render();}},390);
-cfCity=setupCoverflow(wc,54,function(v){if(prefs.city!==v)pickCity(v);});
-duoRegion=setupDuo(document.getElementById("wRegion"),function(v){if(v==="jp"){try{localStorage.setItem("mlucky_fashion_region","jp");}catch(e){}location.href="../";}},500);
 buildSlides();
 syncSelectors(true);
 }
 window.addEventListener("resize",function(){refitWheels();syncSelectors(true);});
 window.addEventListener("load",function(){refitWheels();syncSelectors(true);});
 buildSelectors();
+
 buildMap();buildGallery();render();loadWx();
 const wxRbtn=document.getElementById("wxRefresh");
 function wxRefreshState(){if(!wxRbtn)return false;const last=+localStorage.getItem("mlucky_fashion_us_last_refresh")||0;const ok=Date.now()-last>=3600000;wxRbtn.style.opacity=ok?"1":".35";wxRbtn.style.pointerEvents=ok?"auto":"none";return ok;}
 if(wxRbtn){wxRbtn.addEventListener("click",function(){if(wxRbtn.classList.contains("fresh"))return;if(!wxRefreshState())return;localStorage.setItem("mlucky_fashion_us_last_refresh",String(Date.now()));wxRefreshState();wxRbtn.classList.add("spin");fetchWxNWS();setTimeout(function(){wxRbtn.classList.remove("spin");},1600);});wxRefreshState();}
+</script>
+
+<script>
+"use strict";
+/* ===== v7: トップバー（メニュー／Edition／站内検索） ===== */
+(function(){
+function $(id){return document.getElementById(id);}
+var menuBtn=$("hdMenuBtn"),menu=$("hdMenu"),edBtn=$("hdEdBtn"),edMenu=$("hdEdMenu"),sBtn=$("hdSearchBtn"),sBox=$("hdSearch"),sIn=$("hdSearchInput"),sRes=$("hdResults");
+if(!menuBtn||!menu||!edBtn||!edMenu||!sBtn||!sBox||!sIn||!sRes)return;
+function closePanels(except){
+if(except!=="menu"){menu.hidden=true;menuBtn.setAttribute("aria-expanded","false");}
+if(except!=="ed"){edMenu.hidden=true;edBtn.setAttribute("aria-expanded","false");}
+if(except!=="search"){sBox.hidden=true;sBtn.setAttribute("aria-expanded","false");}
+}
+menuBtn.addEventListener("click",function(){var open=menu.hidden;closePanels("menu");menu.hidden=!open;menuBtn.setAttribute("aria-expanded",String(open));});
+menu.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a")){menu.hidden=true;menuBtn.setAttribute("aria-expanded","false");}});
+edBtn.addEventListener("click",function(){var open=edMenu.hidden;closePanels("ed");edMenu.hidden=!open;edBtn.setAttribute("aria-expanded",String(open));});
+edMenu.addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest(".hdedopt"):null;if(!b)return;
+if(b.dataset.ed==="jp"){try{localStorage.setItem("mlucky_fashion_region","jp");}catch(err){}location.href="../";}
+else{edMenu.hidden=true;edBtn.setAttribute("aria-expanded","false");}
+});
+sBtn.addEventListener("click",function(){var open=sBox.hidden;closePanels("search");sBox.hidden=!open;sBtn.setAttribute("aria-expanded",String(open));if(open)setTimeout(function(){try{sIn.focus();}catch(err){}},40);});
+document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest("header")))closePanels();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanels();});
+function norm(t){return (t||"").replace(/\s+/g,"");}
+function row(cat,text,sub,fn){
+var b=document.createElement("button");b.type="button";b.className="hdres";
+var c=document.createElement("span");c.className="hdres-cat";c.textContent=cat;b.appendChild(c);
+var t=document.createElement("span");t.className="hdres-tx";t.textContent=text;b.appendChild(t);
+if(sub){var u=document.createElement("span");u.className="hdres-sub";u.textContent=sub;b.appendChild(u);}
+b.addEventListener("click",function(){closePanels();fn();});
+return b;
+}
+function doSearch(){
+var q=norm(sIn.value);sRes.innerHTML="";if(!q)return;
+var frag=document.createDocumentFragment();var count=0;var MAX=14;
+CITIES.forEach(function(c){
+if(count>=MAX)return;
+if(c.name.indexOf(q)>=0){frag.appendChild(row("City",c.name+" outfit","Today's weather and outfit",function(){pickCity(c.id);document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});}));count++;}
+});
+Array.prototype.forEach.call(document.querySelectorAll("#gallery .gcard"),function(card){
+if(count>=MAX)return;
+var gn=card.querySelector(".gn"),gs=card.querySelector(".gs");
+var t=gn?gn.textContent:"",sub=gs?gs.textContent:"";
+if(t&&norm(t+sub).indexOf(q)>=0){frag.appendChild(row("Gallery",t,sub,function(){card.scrollIntoView({behavior:"smooth",block:"center"});}));count++;}
+});
+var seen={};
+function addItem(name,el){
+if(count>=MAX||!name||seen[name])return;seen[name]=1;
+frag.appendChild(row("Item",name,"",function(){el.scrollIntoView({behavior:"smooth",block:"center"});}));count++;
+}
+Array.prototype.forEach.call(document.querySelectorAll("#dItems .icard"),function(el){
+var nm=el.querySelector(".icard-name");
+var name=(nm&&nm.childNodes.length)?nm.childNodes[0].textContent.trim():"";
+if(name&&norm(name).indexOf(q)>=0)addItem(name,el);
+});
+Array.prototype.forEach.call(document.querySelectorAll("#tStrip .tcard"),function(el){
+var nm=el.querySelector(".tname");
+var name=nm?nm.textContent.trim():"";
+if(name&&norm(name).indexOf(q)>=0)addItem(name,el);
+});
+if(!count){var d=document.createElement("p");d.className="hdnone";d.textContent="No matches found";frag.appendChild(d);}
+sRes.appendChild(frag);
+}
+sIn.addEventListener("input",doSearch);
+})();
 </script>
 </body>
 </html>
