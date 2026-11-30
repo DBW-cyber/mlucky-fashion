@@ -462,8 +462,39 @@ houston:{"f-jh":"../assets/fukuoka-f-jh.webp","f-hs":"../assets/fukuoka-f-hs.web
 phoenix:{"f-jh":"../assets/naha-f-jh.webp","f-hs":"../assets/naha-f-hs.webp","f-u20":"../assets/naha-f-young.webp","f-w30":"../assets/naha.webp","f-w50":"../assets/naha-f-w50.webp","f-s60":"../assets/naha-f-s60.webp","f-s70":"../assets/naha-f-senior.webp","m-jh":"../assets/naha-m-jh.webp","m-hs":"../assets/naha-m-hs.webp","m-u20":"../assets/naha-m-young.webp","m-w30":"../assets/naha-m-adult.webp","m-w50":"../assets/naha-m-w50.webp","m-s60":"../assets/naha-m-s60.webp","m-s70":"../assets/naha-m-senior.webp"}};
 const BANDPREF={jh:["jh","u20","w30"],hs:["hs","u20","w30"],u20:["u20","w30"],w30:["w30"],w50:["w50","w30","s60"],s60:["s60","s70","w50"],s70:["s70","s60"]};
 function bandFor(c){const m=PHOTOS[c.id]||{};const order=BANDPREF[prefs.age]||["w30"];for(const b of order){if(m[prefs.gender+"-"+b])return b;}return "w30";}
-function photoFor(c){const m=PHOTOS[c.id]||{};return m[prefs.gender+"-"+bandFor(c)]||c.photo;}
+function photoFor(c){const m=PHOTOS[c.id]||{};const band=bandFor(c);const np=newPhotoFor(c,prefs.gender,band);if(np)return np;return m[prefs.gender+"-"+band]||c.photo;}
 function photoForAge(c,age){const sv=prefs.age;prefs.age=age;const r=photoFor(c);prefs.age=sv;return r;}
+/* ===== v103: new photo selection (cell x day-type x weather; production-map-winter-224 rules) =====
+   Order: cell (city x gender x age) -> day type (autoDay: Sat/Sun/US federal holiday = we)
+   -> today's weather type (from NWS label via catOf: snow/rain/sun/cloud mapped to the JP types).
+   A weather match in the other day type beats a day-type match. Fallback: own day type, then other.
+   Band guard: if a fallback pick's band misses today's high by >=5C and the other variant is closer, swap.
+   dec:1 rows (W15) are December-only. No wxdata -> no new photo (legacy photo). */
+const NEWPHOTOS={
+"newyork-f-u20":{wd:{f:"../assets/tokyo-f-young-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"../assets/tokyo-f-young-we.webp",wx:"雪",lo:2,hi:8}},
+"newyork-m-u20":{wd:{f:"../assets/tokyo-m-young-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/tokyo-m-young-we.webp",wx:"晴",lo:8,hi:13}},
+"losangeles-f-w30":{wd:{f:"../assets/osaka-f-adult-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"../assets/osaka-f-adult-we.webp",wx:"陰",lo:4,hi:9}},
+"losangeles-m-w30":{wd:{f:"../assets/osaka-m-adult-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/osaka-m-adult-we.webp",wx:"晴",lo:8,hi:13,dec:1}},
+"seattle-f-s60":{wd:{f:"../assets/sapporo-f-s60-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"../assets/sapporo-f-s60-we.webp",wx:"雪",lo:-8,hi:-2}},
+"seattle-m-s60":{wd:{f:"../assets/sapporo-m-s60-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"../assets/sapporo-m-s60-we.webp",wx:"陰",lo:-6,hi:0}}
+};
+function wxType103(c){const w=wxData[c.id];if(!w||!w.label)return null;const cat=catOf(w.label);if(cat==="snow")return "雪";if(cat==="rain"||cat==="thunder")return "雨";if(cat==="sun")return "晴";return "陰";}
+function bandDist103(v,e){if(v==null)return 0;if(v<e.lo)return e.lo-v;if(v>e.hi)return v-e.hi;return 0;}
+function newPhotoFor(c,gender,band){
+const cell=NEWPHOTOS[c.id+"-"+gender+"-"+band];if(!cell)return null;
+const twx=wxType103(c);if(!twx)return null;
+const month=(new Date()).getMonth()+1;
+const day=(autoDay()==="holiday")?"we":"wd";const other=day==="we"?"wd":"we";
+function avail(k){const e=cell[k];if(!e)return false;if(e.dec&&month!==12)return false;return true;}
+let pick=null,exact=false;
+if(avail(day)&&cell[day].wx===twx){pick=day;exact=true;}
+else if(avail(other)&&cell[other].wx===twx){pick=other;}
+else if(avail(day)){pick=day;}
+else if(avail(other)){pick=other;}
+if(!pick)return null;
+if(!exact){const w=wxData[c.id];const tmax=w?w.tmax:null;const alt=pick==="we"?"wd":"we";if(avail(alt)){const d0=bandDist103(tmax,cell[pick]),d1=bandDist103(tmax,cell[alt]);if(d0>=5&&d1<d0)pick=alt;}}
+return cell[pick].f;
+}
 const CAPS={"f-u20":"Neat casual","f-w30":"Polished grown-up casual","f-w50":"Elegant, relaxed grown-up style","f-s60":"Easy, elegant style","f-s70":"Easy, elegant style","f-hs":"School-day outfit","f-jh":"School-day outfit","m-u20":"Fresh casual","m-w30":"Business casual","m-w50":"Calm grown-up casual","m-s60":"Easy, relaxed style","m-s70":"Easy, relaxed style","m-hs":"Neat student style","m-jh":"School-day outfit"};
 function captionFor(c){return CAPS[prefs.gender+"-"+bandFor(c)]||"Neat casual";}
 const BANDS=[
