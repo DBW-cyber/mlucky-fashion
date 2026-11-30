@@ -462,8 +462,38 @@ fukuoka:{"f-jh":"assets/fukuoka-f-jh.webp","f-hs":"assets/fukuoka-f-hs.webp","f-
 naha:{"f-jh":"assets/naha-f-jh.webp","f-hs":"assets/naha-f-hs.webp","f-u20":"assets/naha-f-young.webp","f-w30":"assets/naha.webp","f-w50":"assets/naha-f-w50.webp","f-s60":"assets/naha-f-s60.webp","f-s70":"assets/naha-f-senior.webp","m-jh":"assets/naha-m-jh.webp","m-hs":"assets/naha-m-hs.webp","m-u20":"assets/naha-m-young.webp","m-w30":"assets/naha-m-adult.webp","m-w50":"assets/naha-m-w50.webp","m-s60":"assets/naha-m-s60.webp","m-s70":"assets/naha-m-senior.webp"}};
 const BANDPREF={jh:["jh","u20","w30"],hs:["hs","u20","w30"],u20:["u20","w30"],w30:["w30"],w50:["w50","w30","s60"],s60:["s60","s70","w50"],s70:["s70","s60"]};
 function bandFor(c){const m=PHOTOS[c.id]||{};const order=BANDPREF[prefs.age]||["w30"];for(const b of order){if(m[prefs.gender+"-"+b])return b;}return "w30";}
-function photoFor(c){const m=PHOTOS[c.id]||{};return m[prefs.gender+"-"+bandFor(c)]||c.photo;}
+function photoFor(c){const m=PHOTOS[c.id]||{};const band=bandFor(c);const np=newPhotoFor(c,prefs.gender,band);if(np)return np;return m[prefs.gender+"-"+band]||c.photo;}
 function photoForAge(c,age){const sv=prefs.age;prefs.age=age;const r=photoFor(c);prefs.age=sv;return r;}
+/* ===== v103: 新写真の選定（格×日型×天気／production-map-winter-224 の選図口径） =====
+   順序：格（都市×性別×年代）→日型（autoDay：土日祝=we）→当日天気（wxdata の分類 雪/雨/晴/陰）。
+   天気が他日型にだけ一致する場合は天気を優先。回退は本日型→他日型の順。
+   気温バンド兜底：回退で選んだ行の帯から当日最高気温が5℃以上外れ、もう一方が帯に近ければそちらへ。
+   W15 行（dec:1）は12月のみ。wxdata が無ければ新写真を使わず従来写真へ。 */
+const NEWPHOTOS={
+"tokyo-f-u20":{wd:{f:"assets/tokyo-f-young-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"assets/tokyo-f-young-we.webp",wx:"雪",lo:2,hi:8}},
+"tokyo-m-u20":{wd:{f:"assets/tokyo-m-young-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"assets/tokyo-m-young-we.webp",wx:"晴",lo:8,hi:13}},
+"osaka-f-w30":{wd:{f:"assets/osaka-f-adult-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"assets/osaka-f-adult-we.webp",wx:"陰",lo:4,hi:9}},
+"osaka-m-w30":{wd:{f:"assets/osaka-m-adult-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/osaka-m-adult-we.webp",wx:"晴",lo:8,hi:13,dec:1}},
+"sapporo-f-s60":{wd:{f:"assets/sapporo-f-s60-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-f-s60-we.webp",wx:"雪",lo:-8,hi:-2}},
+"sapporo-m-s60":{wd:{f:"assets/sapporo-m-s60-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-m-s60-we.webp",wx:"陰",lo:-6,hi:0}}
+};
+function wxType103(c){const w=wxData[c.id];if(!w||!w.label)return null;const cat=catOf(w.label);if(cat==="snow")return "雪";if(cat==="rain"||cat==="thunder")return "雨";if(cat==="sun")return "晴";return "陰";}
+function bandDist103(v,e){if(v==null)return 0;if(v<e.lo)return e.lo-v;if(v>e.hi)return v-e.hi;return 0;}
+function newPhotoFor(c,gender,band){
+const cell=NEWPHOTOS[c.id+"-"+gender+"-"+band];if(!cell)return null;
+const twx=wxType103(c);if(!twx)return null;
+const month=(new Date()).getMonth()+1;
+const day=(autoDay()==="holiday")?"we":"wd";const other=day==="we"?"wd":"we";
+function avail(k){const e=cell[k];if(!e)return false;if(e.dec&&month!==12)return false;return true;}
+let pick=null,exact=false;
+if(avail(day)&&cell[day].wx===twx){pick=day;exact=true;}
+else if(avail(other)&&cell[other].wx===twx){pick=other;}
+else if(avail(day)){pick=day;}
+else if(avail(other)){pick=other;}
+if(!pick)return null;
+if(!exact){const w=wxData[c.id];const tmax=w?w.tmax:null;const alt=pick==="we"?"wd":"we";if(avail(alt)){const d0=bandDist103(tmax,cell[pick]),d1=bandDist103(tmax,cell[alt]);if(d0>=5&&d1<d0)pick=alt;}}
+return cell[pick].f;
+}
 const CAPS={"f-u20":"きれいめカジュアル","f-w30":"大人のきれいめカジュアル","f-w50":"上品で落ち着いた大人の装い","f-s60":"ゆったり上品な装い","f-s70":"ゆったり上品な装い","f-hs":"制服の学生コーデ","f-jh":"制服の学生コーデ","m-u20":"爽やかカジュアル","m-w30":"ビジネスカジュアル","m-w50":"落ち着いた大人のカジュアル","m-s60":"ゆったり落ち着いた装い","m-s70":"ゆったり落ち着いた装い","m-hs":"学生らしいきれいめコーデ","m-jh":"制服の学生コーデ"};
 function captionFor(c){return CAPS[prefs.gender+"-"+bandFor(c)]||"きれいめカジュアル";}
 const BANDS=[
