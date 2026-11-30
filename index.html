@@ -589,28 +589,57 @@ const mk=document.getElementById("mapmk-"+c.id);
 if(mk) mk.classList.toggle("sel",prefs.city===c.id);
 });
 }
+/* ===== v100: 継ぎ目通過時はヘッダー文字（都市名・風・今日/明日）の切替を写真確定（carShift の glide 完了）まで保留し、一括で原子的に差し替える ===== */
+let hdrHold=false,hdrStash=null,hdrHoldCity=null,hdrHoldTO=null,seamPick=false;
+function applyHdr(H){
+document.getElementById("dCity").textContent=H.city;
+document.getElementById("dWxSide").innerHTML=H.side;
+document.getElementById("dWx").innerHTML=H.wx;
+document.getElementById("dProxy").textContent=H.proxy;
+}
+function flushHdr(){
+if(hdrHoldTO){clearTimeout(hdrHoldTO);hdrHoldTO=null;}
+hdrHold=false;hdrHoldCity=null;
+if(hdrStash){const s=hdrStash;hdrStash=null;applyHdr(s);alignGenderDuo();}
+}
+function startHdrHold(city){
+hdrHold=true;hdrHoldCity=city;
+if(hdrHoldTO)clearTimeout(hdrHoldTO);
+hdrHoldTO=setTimeout(flushHdr,1600);
+}
+function commitHeader(H){
+if(hdrHold){
+if(seamPick){hdrStash=H;hdrHoldCity=H.cityId;}
+else if(H.cityId===hdrHoldCity){hdrStash=H;}
+else{hdrStash=H;flushHdr();}
+}else{
+applyHdr(H);
+}
+seamPick=false;
+}
 function render(){
 markChips();updateMap();
 const c=CITIES.find(v=>v.id===prefs.city)||CITIES[5];
-document.getElementById("dCity").textContent=c.name;
+let H_city="",H_side="",H_wx="",H_proxy="";
+H_city=c.name;
 updateSlides();
 CITIES.forEach(cc=>{const im=document.getElementById("gimg-"+cc.id);if(im)im.src=photoFor(cc);const cp=document.getElementById("gcap-"+cc.id);if(cp)cp.textContent=captionFor(cc);});
 const repName=REPPREF[c.id];
-document.getElementById("dProxy").textContent=(selectedPref&&repName&&selectedPref!==repName)?("（"+selectedPref+"の周辺は"+c.name+"の予報をもとに表示しています）"):"";
+H_proxy=(selectedPref&&repName&&selectedPref!==repName)?("（"+selectedPref+"の周辺は"+c.name+"の予報をもとに表示しています）"):"";
 const w=wxData[c.id];
 const wxEl=document.getElementById("dWx");
 const hasWx=!!w;
 const band=hasWx?bandOf(w.tmax!=null?w.tmax:(w.tmax2!=null?w.tmax2:15)):FALLBACK_BAND[(new Date()).getMonth()];
-if(!hasWx){wxEl.innerHTML='<p class="note">天気を読み込み中です…</p>';document.getElementById("dWxSide").textContent="";const se0=document.getElementById("wxSrc");if(se0)se0.style.display="none";}
+if(!hasWx){H_wx='<p class="note">天気を読み込み中です…</p>';H_side="";const se0=document.getElementById("wxSrc");if(se0)se0.style.display="none";}
 else{
 const wtxt=w.label;const wico=LABELWX[w.label]||"🌡️";
 let tseg="";tseg+="　<b class=\"tx\">"+(w.tmax!=null?Math.round(w.tmax)+"<span class=\"sym\">℃</span>":"…")+"</b>";tseg+="<span class=\"hsp\"></span><b class=\"tn\">"+(w.tmin!=null?Math.round(w.tmin)+"<span class=\"sym\">℃</span>":"…")+"</b>";if(w.pop!=null)tseg+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop)+"<span class=\"sym\">%</span></span>";
 let html='<p class="wxline">今日：'+wico+' <b><span class="sym">'+wtxt+'</span></b>'+tseg+'</p>';
 
-let side="";if(w.wind){const tk=w.wind.split("　");side="風："+tk[0];for(let i=1;i<tk.length;i++){side+=(tk[i]==="では"?"":"<span class=\"hsp\"></span>")+tk[i];}}document.getElementById("dWxSide").innerHTML=side;
+let side="";if(w.wind){const tk=w.wind.split("　");side="風："+tk[0];for(let i=1;i<tk.length;i++){side+=(tk[i]==="では"?"":"<span class=\"hsp\"></span>")+tk[i];}}H_side=side;
 const se1=document.getElementById("wxSrc");const st1=document.getElementById("wxSrcTxt");if(st1)st1.textContent=w.issuedTxt?("気象庁 "+w.issuedTxt):"";if(se1)se1.style.display=w.issuedTxt?"":"none";updateRefreshState();
 if(w.label2){const wi2=LABELWX[w.label2]||"🌡️";let tseg2="";tseg2+="　<b class=\"tx\">"+(w.tmax2!=null?Math.round(w.tmax2)+"<span class=\"sym\">℃</span>":"…")+"</b>";tseg2+="<span class=\"hsp\"></span><b class=\"tn\">"+(w.tmin2!=null?Math.round(w.tmin2)+"<span class=\"sym\">℃</span>":"…")+"</b>";if(w.pop2!=null)tseg2+="<span class=\"hsp\"></span><span class=\"tp\">"+UMB+Math.round(w.pop2)+"<span class=\"sym\">%</span></span>";html+='<p class="wxline">明日：'+wi2+' <b><span class="sym">'+w.label2+'</span></b>'+tseg2+'</p>';}
-wxEl.innerHTML=html;
+H_wx=html;
 }
 document.getElementById("dBand").innerHTML=BANDS[band].name+((hasWx&&w.tmax!=null)?("（最高 <span class=\"tx\">"+Math.round(w.tmax)+"<span class=\"sym\">℃</span></span>）"):"（季節の目安）");
 let items, title;
@@ -665,6 +694,7 @@ document.getElementById("dNotes").innerHTML=notes;
 document.getElementById("dTrend").textContent=trendHits.length?("今季の流行メモ：今季（"+SEASON_NAME[season]+"）の要素は「"+trendHits.slice(0,3).join("」「")+"」です。流行単品は当季の商品から選定しています。"):TREND[band];
 const tsec=document.getElementById("trendstrip");const tstr=document.getElementById("tStrip");
 if(tsec&&tstr){if(poolItems.length){tsec.style.display="";tstr.innerHTML=poolItems.map(function(p){return '<a class="tcard" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q='+encodeURIComponent(shopQ(p[0]))+'">'+'<span class="tname">'+p[0]+'</span><span class="ttag">今季流行</span><span class="tgo">探す ＞</span></a>';}).join("");const tnote=document.getElementById("tStripNote");if(tnote)tnote.textContent="「今季流行」の単品は、"+TREND_META[season].src+"から選んでいます（"+TREND_META[season].checked.slice(0,4)+"年"+parseInt(TREND_META[season].checked.slice(5,7),10)+"月確認）。";}else{tsec.style.display="none";}}
+commitHeader({cityId:c.id,city:H_city,side:H_side,wx:H_wx,proxy:H_proxy});
 alignGender();
 alignGenderDuo();
 const hw=document.getElementById("hdrWx");
@@ -893,6 +923,7 @@ function carPeriod(){const items=phCar.querySelectorAll(".phslide");if(items.len
 function carShift(realIdx,cloneIdx){const items=phCar.querySelectorAll(".phslide");const it=items[realIdx];const per=carPeriod();if(!it||!(per>0)){carJump(realIdx);return;}phCar._prog=true;const shifted=phCar.scrollLeft+(cloneIdx===0?per:-per);const target=Math.max(0,it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2);const prevSnap=phCar.style.scrollSnapType;phCar.style.scrollSnapType="none";try{phCar.scrollTo({left:shifted,behavior:"auto"});}catch(e){phCar.scrollLeft=shifted;}phFocus();const from=phCar.scrollLeft;let done=false;function finish(){if(done)return;done=true;if(phCar._graf)cancelAnimationFrame(phCar._graf);phCar.removeEventListener("pointerdown",cancelGlide);phCar.style.scrollSnapType=prevSnap;phCar._prog=false;carSync(true);}function cancelGlide(){phCar.scrollLeft=target;phFocus();finish();}phCar.addEventListener("pointerdown",cancelGlide);const t0=performance.now(),dur=300;function step(now){if(done)return;const k=Math.min(1,(now-t0)/dur),e=1-(1-k)*(1-k);phCar.scrollLeft=from+(target-from)*e;phFocus();if(k<1)phCar._graf=requestAnimationFrame(step);else finish();}clearTimeout(phCar._pt);phCar._pt=setTimeout(finish,900);phCar._graf=requestAnimationFrame(step);}
 function carSync(force){
 if(!phCar||phCar._prog)return;
+if(hdrHold&&hdrStash){const ciH=CITY_ORDER.indexOf(prefs.city);if(ciH>=0&&carNearest()===ciH+1)flushHdr();}
 if(!force&&Date.now()-(phCar._userT||0)<350)return;
 const ci=CITY_ORDER.indexOf(prefs.city);if(ci<0)return;
 const near=carNearest();
@@ -916,7 +947,7 @@ function phFocus(){if(!phCar)return;const cx=phCar.scrollLeft+phCar.clientWidth/
 function updateSlides(){if(!phCar)return;const aT=ageAt(1),aB=ageAt(-1);phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const t=sl.querySelector(".phv-t"),m=sl.querySelector(".phv-m"),b=sl.querySelector(".phv-b");if(!t||!m||!b)return;const sm=photoFor(c),st=photoForAge(c,aT),sb=photoForAge(c,aB);if(m.getAttribute("src")!==sm)m.src=sm;if(t.getAttribute("src")!==st)t.src=st;if(b.getAttribute("src")!==sb)b.src=sb;layoutV(sl);});decodeSeam();carSync();}
 function decodeSeam(){if(!phCar)return;const first=CITY_ORDER[0],last=CITY_ORDER[CARN-1];phCar.querySelectorAll(".phslide").forEach(function(sl){if(sl.dataset.city!==first&&sl.dataset.city!==last)return;sl.querySelectorAll(".phvstrip img").forEach(function(im){if(!im.decode)return;try{const p=im.decode();if(p&&p.catch)p.catch(function(){});}catch(e){}});});}
 let carT=null;
-phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const id=CITY_ORDER[carDomCity(carNearest())];if(id&&id!==prefs.city){pickCity(id);setTimeout(function(){carSync(true);},80);}else{carSync(true);}},140);},{passive:true});
+phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const nearH=carNearest();const id=CITY_ORDER[carDomCity(nearH)];if(id&&id!==prefs.city){const nItH=phCar.querySelectorAll(".phslide");if(nearH===0||nearH===nItH.length-1){startHdrHold(id);seamPick=true;}pickCity(id);setTimeout(function(){carSync(true);},80);}else{flushHdr();carSync(true);}},140);},{passive:true});
 let focRaf=false;
 phCar.addEventListener("scroll",function(){if(focRaf)return;focRaf=true;requestAnimationFrame(function(){focRaf=false;phFocus();});},{passive:true});
 function pickAge(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}}
