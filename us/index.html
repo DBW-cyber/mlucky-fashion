@@ -526,7 +526,21 @@ const NEWPHOTOS={
 "denver-m-w30":{wd:{f:"../assets/sendai-m-adult-wd.webp",wx:"陰",lo:1,hi:6},we:{f:"../assets/sendai-m-adult-we.webp",wx:"晴",lo:-4,hi:2}},
 "denver-m-w50":{wd:{f:"../assets/sendai-m-w50-wd.webp",wx:"晴",lo:-4,hi:2},we:{f:"../assets/sendai-m-w50-we.webp",wx:"陰",lo:1,hi:6}},
 "denver-m-s60":{wd:{f:"../assets/sendai-m-s60-wd.webp",wx:"陰",lo:1,hi:6},we:{f:"../assets/sendai-m-s60-we.webp",wx:"晴",lo:-4,hi:2}},
-"denver-m-s70":{wd:{f:"../assets/sendai-m-senior-wd.webp",wx:"晴",lo:-4,hi:2},we:{f:"../assets/sendai-m-senior-we.webp",wx:"陰",lo:1,hi:6}}
+"denver-m-s70":{wd:{f:"../assets/sendai-m-senior-wd.webp",wx:"晴",lo:-4,hi:2},we:{f:"../assets/sendai-m-senior-we.webp",wx:"陰",lo:1,hi:6}},
+"miami-f-jh":{wd:{f:"../assets/kyoto-f-jh-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-f-jh-we.webp",wx:"晴",lo:2,hi:7}},
+"miami-f-hs":{wd:{f:"../assets/kyoto-f-hs-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-f-hs-we.webp",wx:"陰",lo:4,hi:9,dec:1}},
+"miami-f-u20":{wd:{f:"../assets/kyoto-f-young-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-f-young-we.webp",wx:"晴",lo:2,hi:7}},
+"miami-f-w30":{wd:{f:"../assets/kyoto-f-adult-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-f-adult-we.webp",wx:"陰",lo:4,hi:9}},
+"miami-f-w50":{wd:{f:"../assets/kyoto-f-w50-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-f-w50-we.webp",wx:"晴",lo:2,hi:7}},
+"miami-f-s60":{wd:{f:"../assets/kyoto-f-s60-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-f-s60-we.webp",wx:"陰",lo:4,hi:9}},
+"miami-f-s70":{wd:{f:"../assets/kyoto-f-senior-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-f-senior-we.webp",wx:"晴",lo:2,hi:7}},
+"miami-m-jh":{wd:{f:"../assets/kyoto-m-jh-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-m-jh-we.webp",wx:"陰",lo:4,hi:9}},
+"miami-m-hs":{wd:{f:"../assets/kyoto-m-hs-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-m-hs-we.webp",wx:"晴",lo:2,hi:7}},
+"miami-m-u20":{wd:{f:"../assets/kyoto-m-young-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-m-young-we.webp",wx:"陰",lo:4,hi:9}},
+"miami-m-w30":{wd:{f:"../assets/kyoto-m-adult-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-m-adult-we.webp",wx:"晴",lo:2,hi:7}},
+"miami-m-w50":{wd:{f:"../assets/kyoto-m-w50-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-m-w50-we.webp",wx:"陰",lo:4,hi:9}},
+"miami-m-s60":{wd:{f:"../assets/kyoto-m-s60-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-m-s60-we.webp",wx:"晴",lo:2,hi:7}},
+"miami-m-s70":{wd:{f:"../assets/kyoto-m-senior-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-m-senior-we.webp",wx:"陰",lo:4,hi:9}}
 };
 function wxType103(c){const w=wxData[c.id];if(!w||!w.label)return null;const cat=catOf(w.label);if(cat==="snow")return "雪";if(cat==="rain"||cat==="thunder")return "雨";if(cat==="sun")return "晴";return "陰";}
 function bandDist103(v,e){if(v==null)return 0;if(v<e.lo)return e.lo-v;if(v>e.hi)return v-e.hi;return 0;}
