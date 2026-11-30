@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-11-30T05:07:45+09:00",
+ "generatedAt": "2026-11-30T11:07:17+09:00",
  "date": "2026-11-30",
  "cities": {
   "sapporo": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
    "label": "雨",
    "label2": "雪",
    "tmax": 8,
@@ -17,8 +17,8 @@
    "tsrc": "jma"
   },
   "sendai": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
    "label": "晴れ",
    "label2": "晴れ時々くもり",
    "tmax": 16,
@@ -27,12 +27,12 @@
    "tmin2": 6,
    "pop": 0,
    "pop2": 10,
-   "wind": "南西の風",
+   "wind": "南西の風　後　西の風",
    "tsrc": "jma"
   },
   "tokyo": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
    "label": "晴れ",
    "label2": "晴れ",
    "tmax": 15,
@@ -41,12 +41,12 @@
    "tmin2": 8,
    "pop": 0,
    "pop2": 0,
-   "wind": "北の風　後　南の風",
+   "wind": "南の風　後　南西の風",
    "tsrc": "jma"
   },
   "nagoya": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
    "label": "晴れ",
    "label2": "晴れ時々くもり",
    "tmax": 14,
@@ -59,8 +59,8 @@
    "tsrc": "jma"
   },
   "kyoto": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
    "label": "晴れ",
    "label2": "晴れ時々くもり",
    "tmax": 15,
@@ -73,8 +73,8 @@
    "tsrc": "jma"
   },
   "osaka": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
    "label": "晴れ",
    "label2": "晴れ時々くもり",
    "tmax": 16,
@@ -87,8 +87,8 @@
    "tsrc": "jma"
   },
   "fukuoka": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
    "label": "晴れ",
    "label2": "晴れ",
    "tmax": 17,
@@ -97,13 +97,13 @@
    "tmin2": 13,
    "pop": 0,
    "pop2": 0,
-   "wind": "南の風",
+   "wind": "南の風　やや強く",
    "tsrc": "jma"
   },
   "naha": {
-   "issuedMs": 1795982400000,
-   "issuedTxt": "30日5時",
-   "label": "晴れ時々くもり",
+   "issuedMs": 1796004000000,
+   "issuedTxt": "30日11時",
+   "label": "晴れ",
    "label2": "晴れ時々くもり",
    "tmax": 24,
    "tmin": 17,
