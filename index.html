@@ -54,7 +54,6 @@ main{max-width:680px;margin:0 auto;padding:10px 12px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;gap:1.46cqw;margin:3px 0 2px;margin:.88cqw 0 .58cqw}
 .chip{border:1px solid #ccd2e0;background:linear-gradient(180deg,#ffffff,#f2f4f9);color:#22304a;border-radius:999px;padding:2px 9px;padding:.58cqw 2.63cqw;font-size:12.5px;font-size:3.65cqw;cursor:pointer;min-height:26px;min-height:7.6cqw;box-shadow:0 1px 2px rgba(30,40,70,.07)}
 .chip.on{background:#141b31;color:#fff;border-color:#c9a227;box-shadow:0 0 0 2px #c9a227,0 2px 6px rgba(20,27,49,.25)}
-#prefs{padding:10px 12px;container-type:inline-size}
 
 #ageChips,#ageTop{flex-wrap:nowrap;gap:4px;gap:1.17cqw}
 #ageChips{flex:1;justify-content:space-between}
@@ -161,11 +160,9 @@ footer .sns svg{width:22px;height:22px;fill:#3c5a9e}
 #detail{padding:18px;box-shadow:0 6px 20px rgba(30,40,70,.10)}
 #detail .cityrow h2{font-size:25px}
 #detail .phwrap{margin-top:10px}
-#prefs{box-shadow:none;background:#fbf9f4}
 #mapcard .mapwrap{margin-top:2px}
 
 /* ===== v2: 横滑ピッカー＋写真カルーセル ===== */
-#prefs{padding:12px 10px 8px}
 .prow{display:flex;align-items:center;gap:6px;margin:0 0 8px}
 .prow:last-child{margin-bottom:2px}
 .plab{flex:0 0 30px;font-size:11px;font-weight:700;color:#8a93a8;letter-spacing:.1em;text-align:center;line-height:1.2}
@@ -204,7 +201,6 @@ main{padding:6px 16px 12px}
 .card h2{font-family:var(--serif);text-align:center;font-size:20px;font-weight:600;letter-spacing:.16em;color:#111;margin:0 0 18px}
 #detail{padding:32px 2px;box-shadow:none}
 #detail .cityrow h2{font-family:var(--serif);font-weight:600;letter-spacing:.08em;color:#111}
-#prefs{background:#fff;padding:16px 2px 8px}
 .plab{color:#a6a6a6}
 .witem{background:#fff;border-color:#e2e2e2;color:#9a9a9a;box-shadow:none}
 .witem.near{color:#5f5f5f}
@@ -276,6 +272,14 @@ footer .sns svg{fill:#111}
 .dball.front{left:calc(50% - 42px)}
 .dball.back{left:calc(50% + 1px)}
 
+/* ===== v8: 写真が選択器（左右=都市／上下=年代）＋性別ボール写真上重畳 ===== */
+.phwrap{position:relative}
+.phwrap .phcar{margin-top:0}
+.phcar{touch-action:pan-x}
+.phslide .citytag{bottom:48px}
+.agetag{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:700;line-height:1.3;color:#3d3d3d;background:transparent;border:1px solid rgba(40,40,40,.55);padding:3px 11px;border-radius:999px;letter-spacing:.06em;pointer-events:none;z-index:4}
+.phduo{position:absolute;right:calc(11% + 4px);bottom:15px;width:104px;height:62px;flex:none;z-index:6}
+
 /* ===== v7: トップバー刷新（漢堡＋明朝刊头＋Edition＋検索／金accentで差異化） ===== */
 body{overflow-x:clip}
 header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:none;border-radius:0;border-bottom:2px solid #c9a227;padding:0 16px;margin:0 auto;width:100%;max-width:680px;text-align:left;overflow:visible}
@@ -346,17 +350,14 @@ header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:n
 </div>
 </header>
 <main>
-<section class="card" id="prefs">
-<div class="prow2"><div class="cf" id="wAge"><button type="button" class="cfitem" data-v="s60">60代</button><button type="button" class="cfitem" data-v="w50">50代</button><button type="button" class="cfitem" data-v="w30">30~40代</button><button type="button" class="cfitem" data-v="u20">20代</button><button type="button" class="cfitem" data-v="hs">高校</button><button type="button" class="cfitem" data-v="jh">中学</button></div><div class="duo" id="wGender"><button type="button" class="dball front" data-v="f" aria-label="女性"><img src="assets/gender-f.webp" alt=""></button><button type="button" class="dball back" data-v="m" aria-label="男性"><img src="assets/gender-m.webp" alt=""></button></div></div>
-</section>
 
 <section class="card" id="detail">
 <p class="eyebrow">今日のコーデ</p>
 <div class="cityrow"><h2 id="dCity">大阪</h2><span class="wxside" id="dWxSide"></span></div>
 <div id="dWx"><p class="note">天気を読み込み中です…</p></div>
 <p class="note" id="dProxy"></p>
-<div class="phcar" id="phCar"></div>
-<p class="phcap">写真はイメージです。左右にスライドすると都市が切り替わります。体感や体調で調整してください。</p>
+<div class="phwrap"><div class="phcar" id="phCar"></div><div class="duo phduo" id="wGender"><button type="button" class="dball front" data-v="f" aria-label="女性"><img src="assets/gender-f.webp" alt=""></button><button type="button" class="dball back" data-v="m" aria-label="男性"><img src="assets/gender-m.webp" alt=""></button></div></div>
+<p class="phcap">写真はイメージです。左右にスライドで都市、上下にスライドで年代が切り替わります。体感や体調で調整してください。</p>
 <p class="big" id="dTitle" style="margin:12px 0 2px"></p>
 <p style="margin:0"><span class="tag" id="dBand"></span></p>
 <div class="icards" id="dItems"></div>
@@ -424,6 +425,7 @@ const CITIES=[
 ];
 const CITY_ORDER=["tokyo","osaka","nagoya","sapporo","fukuoka","sendai","kyoto","naha"];
 const AGE_ORDER=["s60","w50","w30","u20","hs","jh"];
+const AGE_LABEL={s60:"60代",w50:"50代",w30:"30~40代",u20:"20代",hs:"高校",jh:"中学"};
 const PHOTOS={
 sapporo:{"f-jh":"assets/sapporo-f-jh.webp","f-hs":"assets/sapporo-f-hs.webp","f-u20":"assets/sapporo-f-young.webp","f-w30":"assets/sapporo.webp","f-w50":"assets/sapporo-f-w50.webp","f-s60":"assets/sapporo-f-s60.webp","f-s70":"assets/sapporo-f-senior.webp","m-jh":"assets/sapporo-m-jh.webp","m-hs":"assets/sapporo-m-hs.webp","m-u20":"assets/sapporo-m-young.webp","m-w30":"assets/sapporo-m-adult.webp","m-w50":"assets/sapporo-m-w50.webp","m-s60":"assets/sapporo-m-s60.webp","m-s70":"assets/sapporo-m-senior.webp"},
 sendai:{"f-jh":"assets/sendai-f-jh.webp","f-hs":"assets/sendai-f-hs.webp","f-u20":"assets/sendai-f-young.webp","f-w30":"assets/sendai-f-adult.webp","f-w50":"assets/sendai-f-w50.webp","f-s60":"assets/sendai-f-s60.webp","f-s70":"assets/sendai-f-senior.webp","m-jh":"assets/sendai-m-jh.webp","m-hs":"assets/sendai-m-hs.webp","m-u20":"assets/sendai-m-young.webp","m-w30":"assets/sendai.webp","m-w50":"assets/sendai-m-w50.webp","m-s60":"assets/sendai-m-s60.webp","m-s70":"assets/sendai-m-senior.webp"},
@@ -832,11 +834,9 @@ onPick(balls[i].dataset.v);
 paint();
 return {sync:function(idx){if(!busy)cur=idx;paint();}};
 }
-let cfAge=null,duoGender=null;
+let duoGender=null;
 function syncSelectors(instant){
-if(!cfAge)return;
-cfAge.syncTo(AGE_ORDER.indexOf(prefs.age),instant);
-duoGender.sync(prefs.gender==="m"?1:0);
+if(duoGender)duoGender.sync(prefs.gender==="m"?1:0);
 }
 const phCar=document.getElementById("phCar");
 const CARN=CITY_ORDER.length;
@@ -847,7 +847,7 @@ seq.forEach(function(id,ix){
 const c=CITIES.find(function(v){return v.id===id;});
 const d=document.createElement("div");d.className="phslide";d.dataset.city=id;
 if(ix===0||ix===seq.length-1)d.dataset.clone="1";
-d.innerHTML='<img src="'+c.photo+'" alt="'+c.name+'のコーデ写真"><span class="aitag">AI生成画像</span><span class="citytag">'+c.name+'</span>';
+d.innerHTML='<img src="'+c.photo+'" alt="'+c.name+'のコーデ写真"><span class="aitag">AI生成画像</span><span class="citytag">'+c.name+'</span><span class="agetag">'+AGE_LABEL[prefs.age]+'</span>';
 phCar.appendChild(d);
 });
 requestAnimationFrame(function(){const ci=CITY_ORDER.indexOf(prefs.city);if(ci>=0)carJump(ci+1);});
@@ -865,12 +865,61 @@ const items=phCar.querySelectorAll(".phslide");const cx=phCar.scrollLeft+phCar.c
 items.forEach(function(it,j){if(carDomCity(j)===ci){const c=it.offsetLeft+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;best=j;}}});
 if(best>=0)carGo(best,true);
 }
-function updateSlides(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const img=sl.querySelector("img");const src=photoFor(c);if(img.getAttribute("src")!==src)img.src=src;});carSync();}
+function updateSlides(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const img=sl.querySelector("img");const src=photoFor(c);if(img.getAttribute("src")!==src)img.src=src;const at=sl.querySelector(".agetag");if(at)at.textContent=AGE_LABEL[prefs.age];});carSync();}
 let carT=null;
 phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const id=CITY_ORDER[carDomCity(carNearest())];if(id&&id!==prefs.city){pickCity(id);setTimeout(function(){carSync(true);},80);}else{carSync(true);}},140);},{passive:true});
-function refitWheels(){if(cfAge)cfAge.paint();}
+function pickAge(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}}
+/* ===== v8: 写真の縦スワイプで年代切替（上スワイプ=一つ上の年代／下スワイプ=一つ下の年代・無限循環） ===== */
+(function(){
+let g=null,anim=false;
+function curSlide(){const items=phCar.querySelectorAll(".phslide");return items[carNearest()]||null;}
+function stepAge(dir){const i=AGE_ORDER.indexOf(prefs.age);const n=AGE_ORDER.length;pickAge(AGE_ORDER[((i+dir)%n+n)%n]);}
+function fire(dy){
+const dir=dy<0?-1:1;
+const sl=curSlide();
+if(!sl){stepAge(dir);return;}
+anim=true;
+const h=sl.offsetHeight||320;
+sl.style.transition="transform .3s ease";
+sl.style.transform="translateY("+(dir*h*0.92)+"px)";
+setTimeout(function(){
+stepAge(dir);
+sl.style.transition="none";
+sl.style.transform="translateY("+(-dir*26)+"px)";
+void sl.offsetWidth;
+sl.style.transition="transform .25s ease";
+sl.style.transform="";
+setTimeout(function(){sl.style.transition="";anim=false;},260);
+},305);
+}
+phCar.addEventListener("pointerdown",function(e){
+if(anim)return;
+g={id:e.pointerId,x:e.clientX,y:e.clientY,axis:null,fired:false};
+});
+phCar.addEventListener("pointermove",function(e){
+if(!g||e.pointerId!==g.id||g.fired)return;
+const dx=e.clientX-g.x,dy=e.clientY-g.y;
+if(!g.axis){
+if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx))g.axis="v";
+else if(Math.abs(dx)>10)g.axis="h";
+}
+if(g.axis==="v"){
+const sl=curSlide();
+if(sl){sl.style.transition="none";sl.style.transform="translateY("+(dy*0.55)+"px)";}
+if(Math.abs(dy)>=40){g.fired=true;fire(dy);}
+}
+});
+function endG(){
+if(!g)return;
+const wasV=g.axis==="v"&&!g.fired;
+g=null;
+if(wasV){const sl=curSlide();if(sl){sl.style.transition="transform .2s ease";sl.style.transform="";setTimeout(function(){sl.style.transition="";},210);}}
+}
+phCar.addEventListener("pointerup",endG);
+phCar.addEventListener("pointercancel",endG);
+})();
+function refitWheels(){}
 function buildSelectors(){
-cfAge=setupCoverflow(document.getElementById("wAge"),60,function(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}});
 duoGender=setupDuo(document.getElementById("wGender"),function(v){if(prefs.gender!==v){prefs.gender=v;savePrefs();render();}},390);
 buildSlides();
 syncSelectors(true);
