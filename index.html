@@ -499,7 +499,19 @@ const NEWPHOTOS={
 "osaka-m-s60":{wd:{f:"assets/osaka-m-s60-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/osaka-m-s60-we.webp",wx:"晴",lo:8,hi:13}},
 "osaka-m-s70":{wd:{f:"assets/osaka-m-senior-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"assets/osaka-m-senior-we.webp",wx:"陰",lo:4,hi:9}},
 "sapporo-f-s60":{wd:{f:"assets/sapporo-f-s60-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-f-s60-we.webp",wx:"雪",lo:-8,hi:-2}},
-"sapporo-m-s60":{wd:{f:"assets/sapporo-m-s60-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-m-s60-we.webp",wx:"陰",lo:-6,hi:0}}
+"sapporo-m-s60":{wd:{f:"assets/sapporo-m-s60-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-m-s60-we.webp",wx:"陰",lo:-6,hi:0}},
+"sapporo-f-jh":{wd:{f:"assets/sapporo-f-jh-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-f-jh-we.webp",wx:"陰",lo:-6,hi:0}},
+"sapporo-f-hs":{wd:{f:"assets/sapporo-f-hs-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-f-hs-we.webp",wx:"雪",lo:-8,hi:-2,dec:1}},
+"sapporo-f-u20":{wd:{f:"assets/sapporo-f-young-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-f-young-we.webp",wx:"陰",lo:-6,hi:0}},
+"sapporo-f-w30":{wd:{f:"assets/sapporo-f-adult-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-f-adult-we.webp",wx:"雪",lo:-8,hi:-2}},
+"sapporo-f-w50":{wd:{f:"assets/sapporo-f-w50-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-f-w50-we.webp",wx:"陰",lo:-6,hi:0}},
+"sapporo-f-s70":{wd:{f:"assets/sapporo-f-senior-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-f-senior-we.webp",wx:"陰",lo:-6,hi:0}},
+"sapporo-m-jh":{wd:{f:"assets/sapporo-m-jh-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-m-jh-we.webp",wx:"雪",lo:-8,hi:-2}},
+"sapporo-m-hs":{wd:{f:"assets/sapporo-m-hs-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-m-hs-we.webp",wx:"陰",lo:-6,hi:0}},
+"sapporo-m-u20":{wd:{f:"assets/sapporo-m-young-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-m-young-we.webp",wx:"雪",lo:-8,hi:-2}},
+"sapporo-m-w30":{wd:{f:"assets/sapporo-m-adult-wd.webp",wx:"雪",lo:-8,hi:-2},we:{f:"assets/sapporo-m-adult-we.webp",wx:"陰",lo:-6,hi:0}},
+"sapporo-m-w50":{wd:{f:"assets/sapporo-m-w50-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-m-w50-we.webp",wx:"雪",lo:-8,hi:-2}},
+"sapporo-m-s70":{wd:{f:"assets/sapporo-m-senior-wd.webp",wx:"陰",lo:-6,hi:0},we:{f:"assets/sapporo-m-senior-we.webp",wx:"雪",lo:-8,hi:-2}}
 };
 function wxType103(c){const w=wxData[c.id];if(!w||!w.label)return null;const cat=catOf(w.label);if(cat==="snow")return "雪";if(cat==="rain"||cat==="thunder")return "雨";if(cat==="sun")return "晴";return "陰";}
 function bandDist103(v,e){if(v==null)return 0;if(v<e.lo)return e.lo-v;if(v>e.hi)return v-e.hi;return 0;}
