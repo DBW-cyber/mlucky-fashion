@@ -540,7 +540,21 @@ const NEWPHOTOS={
 "miami-m-w30":{wd:{f:"../assets/kyoto-m-adult-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-m-adult-we.webp",wx:"晴",lo:2,hi:7}},
 "miami-m-w50":{wd:{f:"../assets/kyoto-m-w50-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-m-w50-we.webp",wx:"陰",lo:4,hi:9}},
 "miami-m-s60":{wd:{f:"../assets/kyoto-m-s60-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"../assets/kyoto-m-s60-we.webp",wx:"晴",lo:2,hi:7}},
-"miami-m-s70":{wd:{f:"../assets/kyoto-m-senior-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-m-senior-we.webp",wx:"陰",lo:4,hi:9}}
+"miami-m-s70":{wd:{f:"../assets/kyoto-m-senior-wd.webp",wx:"晴",lo:2,hi:7},we:{f:"../assets/kyoto-m-senior-we.webp",wx:"陰",lo:4,hi:9}},
+"chicago-f-jh":{wd:{f:"../assets/nagoya-f-jh-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"../assets/nagoya-f-jh-we.webp",wx:"陰",lo:3,hi:8}},
+"chicago-f-hs":{wd:{f:"../assets/nagoya-f-hs-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/nagoya-f-hs-we.webp",wx:"晴",lo:8,hi:13,dec:1}},
+"chicago-f-u20":{wd:{f:"../assets/nagoya-f-young-wd.webp",wx:"晴",lo:8,hi:13}},
+"chicago-f-w30":{wd:{f:"../assets/nagoya-f-adult-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/nagoya-f-adult-we.webp",wx:"晴",lo:8,hi:13}},
+"chicago-f-w50":{wd:{f:"../assets/nagoya-f-w50-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"../assets/nagoya-f-w50-we.webp",wx:"陰",lo:3,hi:8}},
+"chicago-f-s60":{wd:{f:"../assets/nagoya-f-s60-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/nagoya-f-s60-we.webp",wx:"晴",lo:8,hi:13}},
+"chicago-f-s70":{wd:{f:"../assets/nagoya-f-senior-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"../assets/nagoya-f-senior-we.webp",wx:"陰",lo:3,hi:8}},
+"chicago-m-jh":{wd:{f:"../assets/nagoya-m-jh-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/nagoya-m-jh-we.webp",wx:"晴",lo:8,hi:13}},
+"chicago-m-hs":{wd:{f:"../assets/nagoya-m-hs-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"../assets/nagoya-m-hs-we.webp",wx:"陰",lo:3,hi:8}},
+"chicago-m-u20":{wd:{f:"../assets/nagoya-m-young-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/nagoya-m-young-we.webp",wx:"晴",lo:8,hi:13}},
+"chicago-m-w30":{we:{f:"../assets/nagoya-m-adult-we.webp",wx:"陰",lo:3,hi:8}},
+"chicago-m-w50":{wd:{f:"../assets/nagoya-m-w50-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/nagoya-m-w50-we.webp",wx:"晴",lo:8,hi:13}},
+"chicago-m-s60":{wd:{f:"../assets/nagoya-m-s60-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"../assets/nagoya-m-s60-we.webp",wx:"陰",lo:3,hi:8}},
+"chicago-m-s70":{wd:{f:"../assets/nagoya-m-senior-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"../assets/nagoya-m-senior-we.webp",wx:"晴",lo:8,hi:13}}
 };
 function wxType103(c){const w=wxData[c.id];if(!w||!w.label)return null;const cat=catOf(w.label);if(cat==="snow")return "雪";if(cat==="rain"||cat==="thunder")return "雨";if(cat==="sun")return "晴";return "陰";}
 function bandDist103(v,e){if(v==null)return 0;if(v<e.lo)return e.lo-v;if(v>e.hi)return v-e.hi;return 0;}
