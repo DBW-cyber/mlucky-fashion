@@ -210,7 +210,6 @@ main{padding:6px 16px 12px}
 .witem.near{color:#5f5f5f}
 .witem.cur{background:#111;color:#fff;border-color:#111;box-shadow:0 4px 14px rgba(0,0,0,.16)}
 .eyebrow{color:#111;letter-spacing:.3em}
-.eyebrow::after{content:"OUTFIT OF THE DAY";margin-left:12px;font-size:10px;font-weight:700;letter-spacing:.26em;color:#a8a8a8}
 .wxside{color:#777}
 .big{font-family:var(--serif);font-weight:600;font-size:25px;color:#111;line-height:1.5}
 .tag{background:#fff;border:1px solid #bdbdbd;color:#444}
@@ -276,20 +275,79 @@ footer .sns svg{fill:#111}
 .prow2 .duo{flex:1 1 0;min-width:0}
 .dball.front{left:calc(50% - 42px)}
 .dball.back{left:calc(50% + 1px)}
+
+/* ===== v7: トップバー刷新（漢堡＋明朝刊头＋Edition＋検索／金accentで差異化） ===== */
+body{overflow-x:clip}
+header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:none;border-radius:0;border-bottom:2px solid #c9a227;padding:0 16px;margin:0 auto;width:100%;max-width:680px;text-align:left;overflow:visible}
+.hdbar{display:flex;align-items:center;gap:4px;padding:11px 0 9px}
+.hdbrand{flex:1;min-width:0;text-align:center}
+.hdbrand h1{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.16em;line-height:1.2;margin:0;position:static;text-shadow:none}
+.hdtag{margin:2px 0 0;font-size:11px;color:#777;letter-spacing:.1em;position:static;text-shadow:none;white-space:nowrap}
+.hdicon{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;cursor:pointer;padding:0}
+.hdicon:active{background:#f7f2df}
+.hdright{flex:none;display:flex;align-items:center}
+.hded{position:relative}
+.hdedbtn{background:none;border:0;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#111;padding:9px 3px;white-space:nowrap}
+.hdcaret{color:#b8860b;font-size:9px}
+.hdedmenu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #e3dcc4;box-shadow:0 12px 30px rgba(40,35,10,.16);min-width:172px;z-index:330;padding:5px}
+.hdedopt{display:block;width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:13.5px;color:#111;padding:9px 10px;cursor:pointer}
+.hdedopt.cur{color:#b8860b;font-weight:700;box-shadow:inset 2px 0 0 #c9a227}
+.hdedopt:active{background:#faf5e2}
+.hdmenu{border-top:1px solid #f1ecd9;padding:4px 0 10px}
+.hdmenu a{display:block;color:#111;text-decoration:none;font-size:15px;letter-spacing:.05em;padding:10px 6px;border-bottom:1px solid #f5f1e3}
+.hdmenu a:active{color:#b8860b}
+.hdsep{height:1px;background:#e9e0c3;margin:7px 0}
+.hdsearch{border-top:1px solid #f1ecd9;padding:10px 0 12px}
+.hdsearch input{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:1px solid #d9d2ba;border-radius:2px;outline:none;background:#fff;color:#111;-webkit-appearance:none;appearance:none}
+.hdsearch input:focus{border-color:#c9a227;box-shadow:0 0 0 2px rgba(201,162,39,.28)}
+.hdres{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f5f1e3;font-family:inherit;padding:10px 6px;cursor:pointer;color:#111}
+.hdres-cat{flex:none;font-size:10px;font-weight:700;letter-spacing:.14em;color:#b8860b}
+.hdres-tx{font-size:14.5px}
+.hdres-sub{font-size:12px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdnone{margin:8px 6px 2px;font-size:13.5px;color:#999}
+#detail,#trendstrip,#mapcard,#gallerySec,#guideSec{scroll-margin-top:86px}
+@media (max-width:430px){.hdbrand h1{font-size:21px;letter-spacing:.12em}.hdedbtn .edword{display:none}.hdtag{font-size:10px;letter-spacing:.06em}}
 </style>
 </head>
 <body>
 <header>
-<img id="hdrWx" alt="" style="display:none">
-<div class="hdroverlay"></div>
-<div class="brand">MLucky</div>
-<h1>今日のコーデ優勝</h1>
-<p>どんな天気にも負けない、今日のコーデを</p>
+<div class="hdbar">
+<button type="button" class="hdicon" id="hdMenuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="hdMenu"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 6.2h18M3 12h18M3 17.8h18" stroke="#111" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg></button>
+<div class="hdbrand">
+<h1>コーデ優勝</h1>
+<p class="hdtag">どんな天気にも負けないコーデ</p>
+</div>
+<div class="hdright">
+<div class="hded">
+<button type="button" class="hdedbtn" id="hdEdBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hdEdMenu">JP <span class="edword">EDITION</span> <span class="hdcaret">▾</span></button>
+<div class="hdedmenu" id="hdEdMenu" role="menu" hidden>
+<button type="button" class="hdedopt cur" data-ed="jp">日本版 JP</button>
+<button type="button" class="hdedopt" data-ed="us">US Edition（英語）</button>
+</div>
+</div>
+<button type="button" class="hdicon" id="hdSearchBtn" aria-label="サイト内検索" aria-expanded="false" aria-controls="hdSearch"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="#111" stroke-width="1.8"/><path d="M15.8 15.8L21 21" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</div>
+<nav class="hdmenu" id="hdMenu" hidden>
+<a href="#detail">今日のコーデ</a>
+<a href="#trendstrip">今季の流行アイテム</a>
+<a href="#mapcard">各地の天気マップ</a>
+<a href="#gallerySec">コーデ図鑑</a>
+<a href="#guideSec">服装の決め方</a>
+<div class="hdsep"></div>
+<a href="https://dbw-cyber.github.io/mlucky-uranai/">MLucky 強運占い</a>
+<a href="https://dbw-cyber.github.io/mlucky-remotework/">MLucky リモートワーク比較</a>
+<a href="about.html">運営者情報</a>
+<a href="privacy.html">プライバシーポリシー</a>
+</nav>
+<div class="hdsearch" id="hdSearch" hidden>
+<input type="search" id="hdSearchInput" placeholder="都市・アイテム・コーデを検索" autocomplete="off" aria-label="サイト内検索キーワード">
+<div class="hdresults" id="hdResults"></div>
+</div>
 </header>
 <main>
 <section class="card" id="prefs">
 <div class="prow2"><div class="cf" id="wAge"><button type="button" class="cfitem" data-v="s60">60代</button><button type="button" class="cfitem" data-v="w50">50代</button><button type="button" class="cfitem" data-v="w30">30~40代</button><button type="button" class="cfitem" data-v="u20">20代</button><button type="button" class="cfitem" data-v="hs">高校</button><button type="button" class="cfitem" data-v="jh">中学</button></div><div class="duo" id="wGender"><button type="button" class="dball front" data-v="f" aria-label="女性"><img src="assets/gender-f.webp" alt=""></button><button type="button" class="dball back" data-v="m" aria-label="男性"><img src="assets/gender-m.webp" alt=""></button></div></div>
-<div class="prow2"><div class="cf" id="wCity"></div><div class="duo" id="wRegion"><button type="button" class="dball front" data-v="jp" aria-label="日本"><img src="assets/flag-jp.svg" alt=""></button><button type="button" class="dball back" data-v="us" aria-label="US"><img src="assets/flag-us.svg" alt=""></button></div></div>
 </section>
 
 <section class="card" id="detail">
@@ -320,13 +378,13 @@ footer .sns svg{fill:#111}
 <p class="note" style="margin:8px 0 0">都市をタップすると、その地域のコーデに切り替わります。</p>
 </section>
 
-<section class="card">
+<section class="card" id="gallerySec">
 <h2>都市別コーデ図鑑</h2>
 <p class="note" style="margin-top:0">8つの地域の代表コーデです。カードをタップすると、コーデ詳細と地図がその地域に切り替わります。</p>
 <div class="grid" id="gallery"></div>
 </section>
 
-<section class="card">
+<section class="card" id="guideSec">
 <h2>服装の決め方</h2>
 <p>服装は、まず最高気温を見て、羽織の厚さを七つの段階から選びます。ただ、朝と晩の冷え込みは、昼の暖かさとは別のものです。最低気温もあわせて見て、冷える日には一段だけ厚くしておくと、一日を無理なく過ごせます。</p>
 <table>
@@ -665,20 +723,23 @@ wxData[c.id]=entry;render();
 /* ===== v4: Coverflow（年代・都市）／3Dボール（性別・地域） ===== */
 function setupCoverflow(el,step,onPick){
 const items=Array.prototype.slice.call(el.querySelectorAll(".cfitem"));
+const n=items.length;
 let pos=0,picked=-1,raf=null,userT=0,drag=null,suppress=false;
 let stepE=step;
 function fitStep(){const w=el.clientWidth||0;if(w>0)stepE=Math.max(44,Math.min(step,Math.round(w*0.30)));}
-function clampP(p){return Math.max(0,Math.min(items.length-1,p));}
+function wrapD(o){o=((o%n)+n)%n;if(o>n/2)o-=n;return o;}
+function curIdx(){return ((Math.round(pos)%n)+n)%n;}
+function normPos(){pos=((pos%n)+n)%n;}
 function paint(){
 fitStep();
 items.forEach(function(it,i){
-const o=i-pos,ao=Math.abs(o);
+const o=wrapD(i-pos),ao=Math.abs(o);
 const ry=Math.max(-72,Math.min(72,-o*52));
 it.style.transform="translate(-50%,-50%) translateX("+(o*stepE)+"px) translateZ("+(-ao*95)+"px) rotateY("+ry+"deg)";
 it.style.opacity=ao>2.9?"0":String(Math.max(0,1-ao*0.30));
 it.style.zIndex=String(60-Math.round(ao*10));
 it.style.visibility=ao>2.9?"hidden":"visible";
-it.classList.toggle("cur",Math.round(pos)===i);
+it.classList.toggle("cur",curIdx()===i);
 });
 }
 function tweenTo(target,dur,fire){
@@ -688,15 +749,15 @@ function fr(t){
 const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
 pos=from+(target-from)*e;paint();
 if(k<1){raf=requestAnimationFrame(fr);}
-else{raf=null;pos=target;paint();if(fire)commit(target);}
+else{raf=null;pos=target;normPos();paint();if(fire)commit(curIdx());}
 }
 raf=requestAnimationFrame(fr);
 }
 function commit(idx){if(idx!==picked){picked=idx;onPick(items[idx].dataset.v);}}
 function goTo(idx,fire){
-idx=Math.max(0,Math.min(items.length-1,idx));
-if(Math.abs(pos-idx)<0.001){pos=idx;paint();if(fire)commit(idx);return;}
-tweenTo(idx,400,fire);
+const target=Math.round(pos)+wrapD(idx-curIdx());
+if(Math.abs(target-pos)<0.001){normPos();paint();if(fire)commit(curIdx());return;}
+tweenTo(target,400,fire);
 }
 el.addEventListener("pointerdown",function(e){
 if(raf){cancelAnimationFrame(raf);raf=null;}
@@ -708,7 +769,7 @@ el.addEventListener("pointermove",function(e){
 if(!drag)return;
 const dx=e.clientX-drag.x;
 if(Math.abs(dx)>5)drag.moved=true;
-if(drag.moved){pos=clampP(drag.pos-dx/stepE);paint();userT=Date.now();}
+if(drag.moved){pos=drag.pos-dx/stepE;paint();userT=Date.now();}
 });
 el.addEventListener("pointerup",function(e){
 if(!drag)return;
@@ -716,16 +777,16 @@ const d=drag;drag=null;userT=Date.now();
 suppress=true;setTimeout(function(){suppress=false;},90);
 if(!d.moved){
 const it=d.hit||(document.elementFromPoint(e.clientX,e.clientY)||{}).closest&&document.elementFromPoint(e.clientX,e.clientY).closest(".cfitem");
-if(it){const i=items.indexOf(it);if(i>=0){if(i===Math.round(pos))commit(i);else goTo(i,true);}}
+if(it){const i=items.indexOf(it);if(i>=0){if(i===curIdx())commit(i);else goTo(i,true);}}
 }else{
-goTo(Math.round(pos),true);
+goTo(curIdx(),true);
 }
 });
-el.addEventListener("pointercancel",function(){if(drag){drag=null;goTo(Math.round(pos),true);}});
+el.addEventListener("pointercancel",function(){if(drag){drag=null;goTo(curIdx(),true);}});
 el.addEventListener("click",function(e){
 if(suppress){e.preventDefault();e.stopPropagation();return;}
 const it=e.target&&e.target.closest?e.target.closest(".cfitem"):null;
-if(it){const i=items.indexOf(it);if(i>=0){if(i===Math.round(pos))commit(i);else goTo(i,true);}}
+if(it){const i=items.indexOf(it);if(i>=0){if(i===curIdx())commit(i);else goTo(i,true);}}
 },true);
 paint();
 return {
@@ -733,10 +794,10 @@ paint:paint,
 syncTo:function(idx,instant){
 if(idx<0||raf)return;
 if(Date.now()-userT<350)return;
-if(Math.round(pos)===idx){picked=idx;paint();return;}
+if(curIdx()===idx){picked=idx;paint();return;}
 picked=idx;
 if(instant){pos=idx;paint();}
-else{tweenTo(idx,380,false);}
+else{const target=Math.round(pos)+wrapD(idx-curIdx());tweenTo(target,380,false);}
 }
 };
 }
@@ -771,30 +832,46 @@ onPick(balls[i].dataset.v);
 paint();
 return {sync:function(idx){if(!busy)cur=idx;paint();}};
 }
-let cfAge=null,cfCity=null,duoGender=null,duoRegion=null;
+let cfAge=null,duoGender=null;
 function syncSelectors(instant){
 if(!cfAge)return;
 cfAge.syncTo(AGE_ORDER.indexOf(prefs.age),instant);
 duoGender.sync(prefs.gender==="m"?1:0);
-cfCity.syncTo(CITY_ORDER.indexOf(prefs.city),instant);
-duoRegion.sync(0);
 }
 const phCar=document.getElementById("phCar");
-function buildSlides(){CITY_ORDER.forEach(function(id){const c=CITIES.find(function(v){return v.id===id;});const d=document.createElement("div");d.className="phslide";d.dataset.city=id;d.innerHTML='<img src="'+c.photo+'" alt="'+c.name+'のコーデ写真"><span class="aitag">AI生成画像</span><span class="citytag">'+c.name+'</span>';phCar.appendChild(d);});}
+const CARN=CITY_ORDER.length;
+function carDomCity(j){return ((j-1)%CARN+CARN)%CARN;}
+function buildSlides(){
+const seq=[CITY_ORDER[CARN-1]].concat(CITY_ORDER,[CITY_ORDER[0]]);
+seq.forEach(function(id,ix){
+const c=CITIES.find(function(v){return v.id===id;});
+const d=document.createElement("div");d.className="phslide";d.dataset.city=id;
+if(ix===0||ix===seq.length-1)d.dataset.clone="1";
+d.innerHTML='<img src="'+c.photo+'" alt="'+c.name+'のコーデ写真"><span class="aitag">AI生成画像</span><span class="citytag">'+c.name+'</span>';
+phCar.appendChild(d);
+});
+requestAnimationFrame(function(){const ci=CITY_ORDER.indexOf(prefs.city);if(ci>=0)carJump(ci+1);});
+}
 function carNearest(){const items=phCar.querySelectorAll(".phslide");if(!items.length)return 0;const cx=phCar.scrollLeft+phCar.clientWidth/2;let bi=0,bd=Infinity;items.forEach(function(it,i){const c=it.offsetLeft+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;bi=i;}});return bi;}
-function carGo(idx,smooth){const it=phCar.querySelectorAll(".phslide")[idx];if(!it)return;phCar._prog=true;const left=it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2;try{phCar.scrollTo({left:Math.max(0,left),behavior:smooth?"smooth":"auto"});}catch(e){phCar.scrollLeft=Math.max(0,left);}clearTimeout(phCar._pt);phCar._pt=setTimeout(function(){phCar._prog=false;},smooth?680:60);}
-function carSync(){if(!phCar||phCar._prog)return;if(Date.now()-(phCar._userT||0)<350)return;const i=CITY_ORDER.indexOf(prefs.city);if(i<0)return;if(carNearest()!==i)carGo(i,true);}
+function carGo(idx,smooth){const it=phCar.querySelectorAll(".phslide")[idx];if(!it)return;phCar._prog=true;const left=it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2;try{phCar.scrollTo({left:Math.max(0,left),behavior:smooth?"smooth":"auto"});}catch(e){phCar.scrollLeft=Math.max(0,left);}clearTimeout(phCar._pt);phCar._pt=setTimeout(function(){phCar._prog=false;carSync(true);},smooth?680:60);}
+function carJump(idx){const it=phCar.querySelectorAll(".phslide")[idx];if(!it)return;phCar._prog=true;const left=it.offsetLeft-(phCar.clientWidth-it.offsetWidth)/2;try{phCar.scrollTo({left:Math.max(0,left),behavior:"auto"});}catch(e){phCar.scrollLeft=Math.max(0,left);}clearTimeout(phCar._pt);phCar._pt=setTimeout(function(){phCar._prog=false;},90);}
+function carSync(force){
+if(!phCar||phCar._prog)return;
+if(!force&&Date.now()-(phCar._userT||0)<350)return;
+const ci=CITY_ORDER.indexOf(prefs.city);if(ci<0)return;
+const near=carNearest();
+if(carDomCity(near)===ci){if(near!==ci+1)carJump(ci+1);return;}
+const items=phCar.querySelectorAll(".phslide");const cx=phCar.scrollLeft+phCar.clientWidth/2;let best=-1,bd=Infinity;
+items.forEach(function(it,j){if(carDomCity(j)===ci){const c=it.offsetLeft+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;best=j;}}});
+if(best>=0)carGo(best,true);
+}
 function updateSlides(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const img=sl.querySelector("img");const src=photoFor(c);if(img.getAttribute("src")!==src)img.src=src;});carSync();}
 let carT=null;
-phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const id=CITY_ORDER[carNearest()];if(id&&id!==prefs.city)pickCity(id);},140);},{passive:true});
-function refitWheels(){if(cfAge)cfAge.paint();if(cfCity)cfCity.paint();}
+phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const id=CITY_ORDER[carDomCity(carNearest())];if(id&&id!==prefs.city){pickCity(id);setTimeout(function(){carSync(true);},80);}else{carSync(true);}},140);},{passive:true});
+function refitWheels(){if(cfAge)cfAge.paint();}
 function buildSelectors(){
-const wc=document.getElementById("wCity");
-CITY_ORDER.forEach(function(id){const c=CITIES.find(function(v){return v.id===id;});const b=document.createElement("button");b.type="button";b.className="cfitem";b.dataset.v=id;b.textContent=c.name;wc.appendChild(b);});
 cfAge=setupCoverflow(document.getElementById("wAge"),60,function(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}});
 duoGender=setupDuo(document.getElementById("wGender"),function(v){if(prefs.gender!==v){prefs.gender=v;savePrefs();render();}},390);
-cfCity=setupCoverflow(wc,54,function(v){if(prefs.city!==v)pickCity(v);});
-duoRegion=setupDuo(document.getElementById("wRegion"),function(v){if(v==="us"){try{localStorage.setItem("mlucky_fashion_region","us");}catch(e){}location.href="us/";}},500);
 buildSlides();
 syncSelectors(true);
 }
@@ -808,5 +885,71 @@ function wxRefreshState(){if(!wxRbtn)return false;const last=+localStorage.getIt
 if(wxRbtn){wxRbtn.addEventListener("click",function(){if(wxRbtn.classList.contains("fresh"))return;if(!wxRefreshState())return;localStorage.setItem("mlucky_fashion_last_refresh",String(Date.now()));wxRefreshState();wxRbtn.classList.add("spin");fetchWx();setTimeout(function(){wxRbtn.classList.remove("spin");},1600);});wxRefreshState();}
 </script>
 
+<script>
+"use strict";
+/* ===== v7: トップバー（メニュー／Edition／站内検索） ===== */
+(function(){
+function $(id){return document.getElementById(id);}
+var menuBtn=$("hdMenuBtn"),menu=$("hdMenu"),edBtn=$("hdEdBtn"),edMenu=$("hdEdMenu"),sBtn=$("hdSearchBtn"),sBox=$("hdSearch"),sIn=$("hdSearchInput"),sRes=$("hdResults");
+if(!menuBtn||!menu||!edBtn||!edMenu||!sBtn||!sBox||!sIn||!sRes)return;
+function closePanels(except){
+if(except!=="menu"){menu.hidden=true;menuBtn.setAttribute("aria-expanded","false");}
+if(except!=="ed"){edMenu.hidden=true;edBtn.setAttribute("aria-expanded","false");}
+if(except!=="search"){sBox.hidden=true;sBtn.setAttribute("aria-expanded","false");}
+}
+menuBtn.addEventListener("click",function(){var open=menu.hidden;closePanels("menu");menu.hidden=!open;menuBtn.setAttribute("aria-expanded",String(open));});
+menu.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a")){menu.hidden=true;menuBtn.setAttribute("aria-expanded","false");}});
+edBtn.addEventListener("click",function(){var open=edMenu.hidden;closePanels("ed");edMenu.hidden=!open;edBtn.setAttribute("aria-expanded",String(open));});
+edMenu.addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest(".hdedopt"):null;if(!b)return;
+if(b.dataset.ed==="us"){try{localStorage.setItem("mlucky_fashion_region","us");}catch(err){}location.href="us/";}
+else{edMenu.hidden=true;edBtn.setAttribute("aria-expanded","false");}
+});
+sBtn.addEventListener("click",function(){var open=sBox.hidden;closePanels("search");sBox.hidden=!open;sBtn.setAttribute("aria-expanded",String(open));if(open)setTimeout(function(){try{sIn.focus();}catch(err){}},40);});
+document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest("header")))closePanels();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanels();});
+function norm(t){return (t||"").replace(/\s+/g,"");}
+function row(cat,text,sub,fn){
+var b=document.createElement("button");b.type="button";b.className="hdres";
+var c=document.createElement("span");c.className="hdres-cat";c.textContent=cat;b.appendChild(c);
+var t=document.createElement("span");t.className="hdres-tx";t.textContent=text;b.appendChild(t);
+if(sub){var u=document.createElement("span");u.className="hdres-sub";u.textContent=sub;b.appendChild(u);}
+b.addEventListener("click",function(){closePanels();fn();});
+return b;
+}
+function doSearch(){
+var q=norm(sIn.value);sRes.innerHTML="";if(!q)return;
+var frag=document.createDocumentFragment();var count=0;var MAX=14;
+CITIES.forEach(function(c){
+if(count>=MAX)return;
+if(c.name.indexOf(q)>=0){frag.appendChild(row("都市",c.name+"のコーデ","今日の天気とコーデ",function(){pickCity(c.id);document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});}));count++;}
+});
+Array.prototype.forEach.call(document.querySelectorAll("#gallery .gcard"),function(card){
+if(count>=MAX)return;
+var gn=card.querySelector(".gn"),gs=card.querySelector(".gs");
+var t=gn?gn.textContent:"",sub=gs?gs.textContent:"";
+if(t&&norm(t+sub).indexOf(q)>=0){frag.appendChild(row("図鑑",t,sub,function(){card.scrollIntoView({behavior:"smooth",block:"center"});}));count++;}
+});
+var seen={};
+function addItem(name,el){
+if(count>=MAX||!name||seen[name])return;seen[name]=1;
+frag.appendChild(row("単品",name,"",function(){el.scrollIntoView({behavior:"smooth",block:"center"});}));count++;
+}
+Array.prototype.forEach.call(document.querySelectorAll("#dItems .icard"),function(el){
+var nm=el.querySelector(".icard-name");
+var name=(nm&&nm.childNodes.length)?nm.childNodes[0].textContent.trim():"";
+if(name&&norm(name).indexOf(q)>=0)addItem(name,el);
+});
+Array.prototype.forEach.call(document.querySelectorAll("#tStrip .tcard"),function(el){
+var nm=el.querySelector(".tname");
+var name=nm?nm.textContent.trim():"";
+if(name&&norm(name).indexOf(q)>=0)addItem(name,el);
+});
+if(!count){var d=document.createElement("p");d.className="hdnone";d.textContent="見つかりませんでした";frag.appendChild(d);}
+sRes.appendChild(frag);
+}
+sIn.addEventListener("input",doSearch);
+})();
+</script>
 </body>
 </html>
