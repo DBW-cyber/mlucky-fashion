@@ -279,6 +279,15 @@ footer .sns svg{fill:#111}
 .phslide .citytag{bottom:48px}
 .agetag{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:700;line-height:1.3;color:#3d3d3d;background:transparent;border:1px solid rgba(40,40,40,.55);padding:3px 11px;border-radius:999px;letter-spacing:.06em;pointer-events:none;z-index:4}
 .phduo{position:absolute;right:calc(11% + 4px);bottom:15px;width:104px;height:62px;flex:none;z-index:6}
+.hdduo{position:relative;flex:none;width:72px;height:48px;margin-left:auto;align-self:center}
+.hdduo .dball{box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.hdduo .dball.front{left:0;top:2px;width:44px;height:44px}
+.hdduo .dball.back{left:34px;top:9px;width:32px;height:32px}
+.phpeek{position:absolute;left:6%;top:2px;width:88%;line-height:0;opacity:0;pointer-events:none;z-index:0}
+.phpeek img{width:100%;height:auto;display:block;border-radius:4px}
+.phnav{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:7}
+.phnavbtn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(40,40,40,.55);background:rgba(255,255,255,.55);color:#3d3d3d;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;line-height:0}
+.phnavbtn:active{background:rgba(255,255,255,.88)}
 
 /* ===== v7: トップバー刷新（漢堡＋明朝刊头＋Edition＋検索／金accentで差異化） ===== */
 body{overflow-x:clip}
@@ -319,7 +328,7 @@ header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:n
 <button type="button" class="hdicon" id="hdMenuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="hdMenu"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 6.2h18M3 12h18M3 17.8h18" stroke="#111" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg></button>
 <div class="hdbrand">
 <h1>SUN RAIN FASHION</h1>
-<p class="hdtag">どんな天気にも負けないコーデ</p>
+<p class="hdtag">どんな天気にも負けない</p>
 </div>
 <div class="hdright">
 <div class="hded">
@@ -353,11 +362,11 @@ header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:n
 
 <section class="card" id="detail">
 <p class="eyebrow">今日のコーデ</p>
-<div class="cityrow"><h2 id="dCity">大阪</h2><span class="wxside" id="dWxSide"></span></div>
+<div class="cityrow"><h2 id="dCity">大阪</h2><span class="wxside" id="dWxSide"></span><div class="duo hdduo" id="wGender"><button type="button" class="dball front" data-v="f" aria-label="女性"><img src="assets/gender-f.webp" alt=""></button><button type="button" class="dball back" data-v="m" aria-label="男性"><img src="assets/gender-m.webp" alt=""></button></div></div>
 <div id="dWx"><p class="note">天気を読み込み中です…</p></div>
 <p class="note" id="dProxy"></p>
-<div class="phwrap"><div class="phcar" id="phCar"></div><div class="duo phduo" id="wGender"><button type="button" class="dball front" data-v="f" aria-label="女性"><img src="assets/gender-f.webp" alt=""></button><button type="button" class="dball back" data-v="m" aria-label="男性"><img src="assets/gender-m.webp" alt=""></button></div></div>
-<p class="phcap">写真はイメージです。左右にスライドで都市、上下にスライドで年代が切り替わります。体感や体調で調整してください。</p>
+<div class="phwrap"><div class="phpeek" id="phPeek" aria-hidden="true"><img alt=""></div><div class="phcar" id="phCar"></div><div class="phnav"><button type="button" class="phnavbtn" id="ageUp" aria-label="上の年代へ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 14.5L12 7.5L19 14.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="phnavbtn" id="ageDn" aria-label="下の年代へ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9.5L12 16.5L19 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+<p class="phcap">写真は AI 生成画像です。体感や体調に合わせて調整してください。</p>
 <p class="big" id="dTitle" style="margin:12px 0 2px"></p>
 <p style="margin:0"><span class="tag" id="dBand"></span></p>
 <div class="icards" id="dItems"></div>
@@ -438,6 +447,7 @@ naha:{"f-jh":"assets/naha-f-jh.webp","f-hs":"assets/naha-f-hs.webp","f-u20":"ass
 const BANDPREF={jh:["jh","u20","w30"],hs:["hs","u20","w30"],u20:["u20","w30"],w30:["w30"],w50:["w50","w30","s60"],s60:["s60","s70","w50"],s70:["s70","s60"]};
 function bandFor(c){const m=PHOTOS[c.id]||{};const order=BANDPREF[prefs.age]||["w30"];for(const b of order){if(m[prefs.gender+"-"+b])return b;}return "w30";}
 function photoFor(c){const m=PHOTOS[c.id]||{};return m[prefs.gender+"-"+bandFor(c)]||c.photo;}
+function photoForAge(c,age){const sv=prefs.age;prefs.age=age;const r=photoFor(c);prefs.age=sv;return r;}
 const CAPS={"f-u20":"きれいめカジュアル","f-w30":"大人のきれいめカジュアル","f-w50":"上品で落ち着いた大人の装い","f-s60":"ゆったり上品な装い","f-s70":"ゆったり上品な装い","f-hs":"制服の学生コーデ","f-jh":"制服の学生コーデ","m-u20":"爽やかカジュアル","m-w30":"ビジネスカジュアル","m-w50":"落ち着いた大人のカジュアル","m-s60":"ゆったり落ち着いた装い","m-s70":"ゆったり落ち着いた装い","m-hs":"学生らしいきれいめコーデ","m-jh":"制服の学生コーデ"};
 function captionFor(c){return CAPS[prefs.gender+"-"+bandFor(c)]||"きれいめカジュアル";}
 const BANDS=[
@@ -847,7 +857,7 @@ seq.forEach(function(id,ix){
 const c=CITIES.find(function(v){return v.id===id;});
 const d=document.createElement("div");d.className="phslide";d.dataset.city=id;
 if(ix===0||ix===seq.length-1)d.dataset.clone="1";
-d.innerHTML='<img src="'+c.photo+'" alt="'+c.name+'のコーデ写真"><span class="aitag">AI生成画像</span><span class="citytag">'+c.name+'</span><span class="agetag">'+AGE_LABEL[prefs.age]+'</span>';
+d.innerHTML='<img src="'+c.photo+'" alt="'+c.name+'のコーデ写真">';
 phCar.appendChild(d);
 });
 requestAnimationFrame(function(){const ci=CITY_ORDER.indexOf(prefs.city);if(ci>=0)carJump(ci+1);});
@@ -865,7 +875,7 @@ const items=phCar.querySelectorAll(".phslide");const cx=phCar.scrollLeft+phCar.c
 items.forEach(function(it,j){if(carDomCity(j)===ci){const c=it.offsetLeft+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;best=j;}}});
 if(best>=0)carGo(best,true);
 }
-function updateSlides(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const img=sl.querySelector("img");const src=photoFor(c);if(img.getAttribute("src")!==src)img.src=src;const at=sl.querySelector(".agetag");if(at)at.textContent=AGE_LABEL[prefs.age];});carSync();}
+function updateSlides(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const img=sl.querySelector("img");const src=photoFor(c);if(img.getAttribute("src")!==src)img.src=src;});carSync();}
 let carT=null;
 phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const id=CITY_ORDER[carDomCity(carNearest())];if(id&&id!==prefs.city){pickCity(id);setTimeout(function(){carSync(true);},80);}else{carSync(true);}},140);},{passive:true});
 function pickAge(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}}
@@ -874,7 +884,23 @@ function pickAge(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}}
 let g=null,anim=false;
 function curSlide(){const items=phCar.querySelectorAll(".phslide");return items[carNearest()]||null;}
 function stepAge(dir){const i=AGE_ORDER.indexOf(prefs.age);const n=AGE_ORDER.length;pickAge(AGE_ORDER[((i+dir)%n+n)%n]);}
+const peekEl=document.getElementById("phPeek"),peekImg=peekEl?peekEl.querySelector("img"):null;
+let peekDir=0;
+function showPeek(dy){
+if(!peekImg)return;
+const dir=dy<0?-1:1;
+if(dir===peekDir&&peekEl.style.opacity==="1")return;
+peekDir=dir;
+const i=AGE_ORDER.indexOf(prefs.age),n=AGE_ORDER.length;
+const a=AGE_ORDER[((i+dir)%n+n)%n];
+const c=CITIES.find(function(v){return v.id===prefs.city;});
+if(!c)return;
+peekImg.src=photoForAge(c,a);
+peekEl.style.opacity="1";
+}
+function hidePeek(){if(peekEl)peekEl.style.opacity="0";peekDir=0;}
 function fire(dy){
+hidePeek();
 const dir=dy<0?-1:1;
 const sl=curSlide();
 if(!sl){stepAge(dir);return;}
@@ -904,12 +930,14 @@ if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx))g.axis="v";
 else if(Math.abs(dx)>10)g.axis="h";
 }
 if(g.axis==="v"){
+showPeek(dy);
 const sl=curSlide();
 if(sl){sl.style.transition="none";sl.style.transform="translateY("+(dy*0.55)+"px)";}
 if(Math.abs(dy)>=40){g.fired=true;fire(dy);}
 }
 });
 function endG(){
+hidePeek();
 if(!g)return;
 const wasV=g.axis==="v"&&!g.fired;
 g=null;
@@ -917,6 +945,9 @@ if(wasV){const sl=curSlide();if(sl){sl.style.transition="transform .2s ease";sl.
 }
 phCar.addEventListener("pointerup",endG);
 phCar.addEventListener("pointercancel",endG);
+const au=document.getElementById("ageUp"),ad=document.getElementById("ageDn");
+if(au)au.addEventListener("click",function(){if(!anim)fire(-1);});
+if(ad)ad.addEventListener("click",function(){if(!anim)fire(1);});
 })();
 function refitWheels(){}
 function buildSelectors(){
