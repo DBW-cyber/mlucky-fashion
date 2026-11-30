@@ -293,9 +293,14 @@ footer .sns svg{fill:#111}
 .phnavbtn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(40,40,40,.55);background:rgba(255,255,255,.55);color:#3d3d3d;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;line-height:0}
 .phnavbtn:active{background:rgba(255,255,255,.88)}
 /* ===== v9.2: 縦の覗き見（静止時も上下に隣年代が覗く） ===== */
-.phv{position:relative;overflow:hidden;border-radius:4px;line-height:0}
-.phvstrip{display:flex;flex-direction:column;will-change:transform}
+.phv{position:relative;overflow:hidden;border-radius:4px;line-height:0;background:#fff}
+.phvstrip{display:flex;flex-direction:column;gap:10px;will-change:transform}
 .phvstrip img{width:100%;height:auto;display:block;aspect-ratio:3/4;border-radius:0}
+.phcar img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+/* ===== v9.4: 縦帯にも白い縫＋隣写真は小さく＋ぼかす ===== */
+.phvstrip .phv-t{transform:scale(.94);filter:blur(2.5px);transform-origin:50% 100%}
+.phvstrip .phv-b{transform:scale(.94);filter:blur(2.5px);transform-origin:50% 0}
+.phvstrip img.incoming{transform:scale(1);filter:blur(0);transition:transform .3s ease,filter .3s ease}
 
 /* ===== v7: トップバー刷新（漢堡＋明朝刊头＋Edition＋検索／金accentで差異化） ===== */
 body{overflow-x:clip}
@@ -880,7 +885,7 @@ seq.forEach(function(id,ix){
 const c=CITIES.find(function(v){return v.id===id;});
 const d=document.createElement("div");d.className="phslide";d.dataset.city=id;
 if(ix===0||ix===seq.length-1)d.dataset.clone="1";
-d.innerHTML='<div class="phv"><div class="phvstrip"><img class="phv-t" alt=""><img class="phv-m" src="'+c.photo+'" alt="'+c.name+'のコーデ写真"><img class="phv-b" alt=""></div></div>';
+d.innerHTML='<div class="phv"><div class="phvstrip"><img class="phv-t" alt="" draggable="false"><img class="phv-m" src="'+c.photo+'" alt="'+c.name+'のコーデ写真" draggable="false"><img class="phv-b" alt="" draggable="false"></div></div>';
 phCar.appendChild(d);
 });
 requestAnimationFrame(function(){const ci=CITY_ORDER.indexOf(prefs.city);if(ci>=0)carJump(ci+1);});
@@ -904,14 +909,17 @@ const mid=sl.querySelector(".phv-m"),strip=sl.querySelector(".phvstrip"),box=sl.
 if(!mid||!strip||!box)return;
 const imgH=mid.offsetHeight||Math.round(sl.clientWidth*4/3);
 const peek=Math.max(10,Math.round(imgH*0.075));
-sl._vimgH=imgH;sl._vpeek=peek;sl._vbase=-(imgH-peek);
-box.style.height=(imgH+peek*2)+"px";
+sl._vimgH=imgH;sl._vpeek=peek;sl._vbase=-(imgH-peek);sl._vgap=10;
+box.style.height=(imgH+peek*2+20)+"px";
 strip.style.transform="translateY("+sl._vbase+"px)";
 }
-function layoutAllV(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(layoutV);}
+function layoutAllV(){if(!phCar)return;phCar.querySelectorAll(".phslide").forEach(layoutV);phFocus();}
+function phFocus(){if(!phCar)return;const cx=phCar.scrollLeft+phCar.clientWidth/2;phCar.querySelectorAll(".phslide").forEach(function(sl){const box=sl.querySelector(".phv");if(!box)return;const c=sl.offsetLeft+sl.offsetWidth/2;const r=Math.min(1,Math.abs(c-cx)/(sl.offsetWidth||1));box.style.transform="scale("+(1-0.06*r).toFixed(3)+")";box.style.filter="blur("+(2.5*r).toFixed(2)+"px)";});}
 function updateSlides(){if(!phCar)return;const aT=ageAt(1),aB=ageAt(-1);phCar.querySelectorAll(".phslide").forEach(function(sl){const c=CITIES.find(function(v){return v.id===sl.dataset.city;});if(!c)return;const t=sl.querySelector(".phv-t"),m=sl.querySelector(".phv-m"),b=sl.querySelector(".phv-b");if(!t||!m||!b)return;const sm=photoFor(c),st=photoForAge(c,aT),sb=photoForAge(c,aB);if(m.getAttribute("src")!==sm)m.src=sm;if(t.getAttribute("src")!==st)t.src=st;if(b.getAttribute("src")!==sb)b.src=sb;layoutV(sl);});carSync();}
 let carT=null;
 phCar.addEventListener("scroll",function(){if(!phCar._prog)phCar._userT=Date.now();clearTimeout(carT);carT=setTimeout(function(){if(phCar._prog)return;const id=CITY_ORDER[carDomCity(carNearest())];if(id&&id!==prefs.city){pickCity(id);setTimeout(function(){carSync(true);},80);}else{carSync(true);}},140);},{passive:true});
+let focRaf=false;
+phCar.addEventListener("scroll",function(){if(focRaf)return;focRaf=true;requestAnimationFrame(function(){focRaf=false;phFocus();});},{passive:true});
 function pickAge(v){if(prefs.age!==v){prefs.age=v;savePrefs();render();}}
 /* ===== v8/v9.2: 写真の縦スワイプで年代切替（上下=年代・無限循環／静止時も上下に隣年代が覗く帯方式） ===== */
 (function(){
@@ -924,19 +932,25 @@ const dir=dy<0?-1:1;
 const sl=curSlide(),strip=stripOf(sl);
 if(!sl||!strip){stepAge(dir);return;}
 anim=true;
-const base=sl._vbase||0,imgH=sl._vimgH||Math.round((sl.clientWidth||300)*4/3);
+const base=sl._vbase||0,imgH=sl._vimgH||Math.round((sl.clientWidth||300)*4/3),gap=sl._vgap||0;
+const target=strip.querySelector(dir<0?".phv-b":".phv-t");
+strip.querySelectorAll("img").forEach(function(im){im.style.transform="";im.style.filter="";});
+if(target)target.classList.add("incoming");
 strip.style.transition="transform .3s ease";
-strip.style.transform="translateY("+(base+dir*imgH)+"px)";
+strip.style.transform="translateY("+(base+dir*(imgH+gap))+"px)";
 setTimeout(function(){
 strip.style.transition="none";
 stepAge(dir);
+if(target)target.classList.remove("incoming");
 strip.style.transform="translateY("+(sl._vbase||0)+"px)";
 void strip.offsetWidth;
 anim=false;
 },305);
 }
+phCar.addEventListener("dragstart",function(e){e.preventDefault();});
 phCar.addEventListener("pointerdown",function(e){
 if(anim)return;
+if(e.pointerType==="mouse"){try{phCar.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();}
 g={id:e.pointerId,x:e.clientX,y:e.clientY,axis:null,fired:false};
 });
 phCar.addEventListener("pointermove",function(e){
@@ -948,7 +962,11 @@ else if(Math.abs(dx)>10)g.axis="h";
 }
 if(g.axis==="v"){
 const sl=curSlide(),strip=stripOf(sl);
-if(sl&&strip){strip.style.transition="none";strip.style.transform="translateY("+((sl._vbase||0)+dy*0.55)+"px)";}
+if(sl&&strip){strip.style.transition="none";strip.style.transform="translateY("+((sl._vbase||0)+dy*0.55)+"px)";
+const tI=strip.querySelector(".phv-t"),bI=strip.querySelector(".phv-b");
+[tI,bI].forEach(function(im){if(im){im.style.transform="";im.style.filter="";}});
+const tgt=dy<0?bI:tI;
+if(tgt){const p=Math.min(1,Math.abs(dy)/((sl._vimgH||440)));tgt.style.transform="scale("+(0.94+0.06*p).toFixed(3)+")";tgt.style.filter="blur("+(2.5*(1-p)).toFixed(2)+"px)";}}
 if(Math.abs(dy)>=40){g.fired=true;fire(dy);}
 }
 });
@@ -956,13 +974,23 @@ function endG(){
 if(!g)return;
 const wasV=g.axis==="v"&&!g.fired;
 g=null;
-if(wasV){const sl=curSlide(),strip=stripOf(sl);if(sl&&strip){strip.style.transition="transform .2s ease";strip.style.transform="translateY("+(sl._vbase||0)+"px)";setTimeout(function(){strip.style.transition="";},210);}}
+if(wasV){const sl=curSlide(),strip=stripOf(sl);if(sl&&strip){strip.style.transition="transform .2s ease";strip.style.transform="translateY("+(sl._vbase||0)+"px)";strip.querySelectorAll("img").forEach(function(im){im.style.transform="";im.style.filter="";});setTimeout(function(){strip.style.transition="";},210);}}
 }
 phCar.addEventListener("pointerup",endG);
 phCar.addEventListener("pointercancel",endG);
 const au=document.getElementById("ageUp"),ad=document.getElementById("ageDn");
 if(au)au.addEventListener("click",function(){if(!anim)fire(-1);});
 if(ad)ad.addEventListener("click",function(){if(!anim)fire(1);});
+let wAcc=0,wT=0,wCool=0;
+phCar.addEventListener("wheel",function(e){
+if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+e.preventDefault();
+const now=Date.now();
+if(anim||now<wCool)return;
+if(now-wT>250)wAcc=0;
+wT=now;wAcc+=e.deltaY;
+if(Math.abs(wAcc)>=50){const d=wAcc>0?-1:1;wAcc=0;wCool=now+450;fire(d);}
+},{passive:false});
 })();
 function refitWheels(){layoutAllV();}
 function buildSelectors(){
