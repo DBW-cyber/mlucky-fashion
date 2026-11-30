@@ -603,6 +603,8 @@ return cell[pick].f;
 }
 const CAPS={"f-u20":"Neat casual","f-w30":"Polished grown-up casual","f-w50":"Elegant, relaxed grown-up style","f-s60":"Easy, elegant style","f-s70":"Easy, elegant style","f-hs":"School-day outfit","f-jh":"School-day outfit","m-u20":"Fresh casual","m-w30":"Business casual","m-w50":"Calm grown-up casual","m-s60":"Easy, relaxed style","m-s70":"Easy, relaxed style","m-hs":"Neat student style","m-jh":"School-day outfit"};
 function captionFor(c){return CAPS[prefs.gender+"-"+bandFor(c)]||"Neat casual";}
+const BAND_LABEL_G={jh:"Middle School",hs:"High School",u20:"20s",w30:"30s–40s",w50:"50s",s60:"60s",s70:"70s+"};
+function gsubFor(c){return c.name+" ｜ "+(prefs.gender==="f"?"Women":"Men")+" · "+(BAND_LABEL_G[bandFor(c)]||"30s–40s");}
 const BANDS=[
 {name:"Deep cold",icon:"🧣",max:4},
 {name:"Cold weather",icon:"🧥",max:9},
@@ -715,7 +717,7 @@ const GALORDER=["newyork","losangeles","chicago","houston","phoenix","seattle","
 GALORDER.map(id=>CITIES.find(c=>c.id===id)).filter(Boolean).forEach(c=>{
 const b=document.createElement("button");
 b.type="button";b.className="gcard";
-b.innerHTML='<span class="phwrap"><img id="gimg-'+c.id+'" src="'+c.photo+'" alt="'+c.name+' outfit photo"></span><div class="gt"><div class="gn" id="gcap-'+c.id+'">'+captionFor(c)+'</div><div class="gs">'+c.name+'</div></div>';
+b.innerHTML='<span class="phwrap"><img id="gimg-'+c.id+'" src="'+c.photo+'" alt="'+c.name+' outfit photo"></span><div class="gt"><div class="gn" id="gcap-'+c.id+'">'+captionFor(c)+'</div><div class="gs" id="gsub-'+c.id+'">'+gsubFor(c)+'</div></div>';
 b.addEventListener("click",()=>{prefs.city=c.id;selectedPref=REPPREF[c.id];savePrefs();render();document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});});
 g.appendChild(b);
 });
@@ -755,7 +757,7 @@ const c=CITIES.find(v=>v.id===prefs.city)||CITIES[5];
 let H_city="",H_side="",H_wx="",H_proxy="";
 H_city=c.name;
 updateSlides();
-CITIES.forEach(cc=>{const im=document.getElementById("gimg-"+cc.id);if(im)im.src=photoFor(cc);const cp=document.getElementById("gcap-"+cc.id);if(cp)cp.textContent=captionFor(cc);});
+CITIES.forEach(cc=>{const im=document.getElementById("gimg-"+cc.id);if(im)im.src=photoFor(cc);const cp=document.getElementById("gcap-"+cc.id);if(cp)cp.textContent=captionFor(cc);const gs=document.getElementById("gsub-"+cc.id);if(gs)gs.textContent=gsubFor(cc);});
 const repName=REPPREF[c.id];
 H_proxy=(selectedPref&&repName&&selectedPref!==repName)?("Areas around "+selectedPref+" are shown using the forecast for "+c.name+"."):"";
 const w=wxData[c.id];
