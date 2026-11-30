@@ -553,7 +553,21 @@ const NEWPHOTOS={
 "nagoya-m-w30":{wd:{f:"assets/nagoya-m-adult-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"assets/nagoya-m-adult-we.webp",wx:"陰",lo:3,hi:8}},
 "nagoya-m-w50":{wd:{f:"assets/nagoya-m-w50-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"assets/nagoya-m-w50-we.webp",wx:"晴",lo:8,hi:13}},
 "nagoya-m-s60":{wd:{f:"assets/nagoya-m-s60-wd.webp",wx:"晴",lo:8,hi:13},we:{f:"assets/nagoya-m-s60-we.webp",wx:"陰",lo:3,hi:8}},
-"nagoya-m-s70":{wd:{f:"assets/nagoya-m-senior-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"assets/nagoya-m-senior-we.webp",wx:"晴",lo:8,hi:13}}
+"nagoya-m-s70":{wd:{f:"assets/nagoya-m-senior-wd.webp",wx:"陰",lo:3,hi:8},we:{f:"assets/nagoya-m-senior-we.webp",wx:"晴",lo:8,hi:13}},
+"fukuoka-f-jh":{wd:{f:"assets/fukuoka-f-jh-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/fukuoka-f-jh-we.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-f-hs":{wd:{f:"assets/fukuoka-f-hs-wd.webp",wx:"雨",lo:7,hi:12},we:{f:"assets/fukuoka-f-hs-we.webp",wx:"陰",lo:4,hi:9}},
+"fukuoka-f-u20":{wd:{f:"assets/fukuoka-f-young-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/fukuoka-f-young-we.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-f-w30":{wd:{f:"assets/fukuoka-f-adult-wd.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-f-w50":{wd:{f:"assets/fukuoka-f-w50-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/fukuoka-f-w50-we.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-f-s60":{wd:{f:"assets/fukuoka-f-s60-wd.webp",wx:"雨",lo:7,hi:12},we:{f:"assets/fukuoka-f-s60-we.webp",wx:"陰",lo:4,hi:9}},
+"fukuoka-f-s70":{wd:{f:"assets/fukuoka-f-senior-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/fukuoka-f-senior-we.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-m-jh":{wd:{f:"assets/fukuoka-m-jh-wd.webp",wx:"雨",lo:7,hi:12},we:{f:"assets/fukuoka-m-jh-we.webp",wx:"陰",lo:4,hi:9}},
+"fukuoka-m-hs":{wd:{f:"assets/fukuoka-m-hs-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/fukuoka-m-hs-we.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-m-u20":{wd:{f:"assets/fukuoka-m-young-wd.webp",wx:"雨",lo:7,hi:12},we:{f:"assets/fukuoka-m-young-we.webp",wx:"陰",lo:4,hi:9}},
+"fukuoka-m-w30":{wd:{f:"assets/fukuoka-m-adult-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/fukuoka-m-adult-we.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-m-w50":{wd:{f:"assets/fukuoka-m-w50-wd.webp",wx:"雨",lo:7,hi:12},we:{f:"assets/fukuoka-m-w50-we.webp",wx:"陰",lo:4,hi:9}},
+"fukuoka-m-s60":{wd:{f:"assets/fukuoka-m-s60-wd.webp",wx:"陰",lo:4,hi:9},we:{f:"assets/fukuoka-m-s60-we.webp",wx:"雨",lo:7,hi:12}},
+"fukuoka-m-s70":{wd:{f:"assets/fukuoka-m-senior-wd.webp",wx:"雨",lo:7,hi:12},we:{f:"assets/fukuoka-m-senior-we.webp",wx:"陰",lo:4,hi:9}}
 };
 function wxType103(c){const w=wxData[c.id];if(!w||!w.label)return null;const cat=catOf(w.label);if(cat==="snow")return "雪";if(cat==="rain"||cat==="thunder")return "雨";if(cat==="sun")return "晴";return "陰";}
 function bandDist103(v,e){if(v==null)return 0;if(v<e.lo)return e.lo-v;if(v>e.hi)return v-e.hi;return 0;}
