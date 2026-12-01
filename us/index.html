@@ -399,9 +399,9 @@ header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:n
 <div class="dzr">
 <p class="big" id="dTitle" style="margin:12px 0 2px"></p>
 <p style="margin:0"><span class="tag" id="dBand"></span></p>
+<div id="dMemo"></div>
 <div class="icards" id="dItems"></div>
 <div id="dNotes"></div>
-<p class="note" id="dTrend"></p>
 </div>
 <section class="card" id="trendstrip">
 <h2>This Season's Trending Items</h2>
@@ -828,18 +828,19 @@ if(studentWeekday)notes+='<p class="note">School day: practical layers over ever
 if(isStudent()&&autoDay()==="holiday")notes+='<p class="note">Today is a day off, so this is an everyday outfit rather than the school-day set.</p>';
 if(isSenior())notes+='<p class="note">Senior-friendly picks: lightweight, front-opening layers, non-slip soles, and layers that adjust easily.</p>';
 if(!hasWx&&wxFailed)notes+='<p class="note">Weather data could not be loaded, so a seasonal guide is shown. Reopen the page with a better connection to update it.</p>';
-if(trendHits.length)notes+='<p class="note">Items marked Trending are chosen from '+TREND_META[season].src+' (reviewed '+TREND_META[season].checked.slice(0,4)+'-'+TREND_META[season].checked.slice(5,7)+').</p>';
-if(trendHits.length>=2)notes+='<p class="note">This season\'s pairing: '+trendHits[0]+' + '+trendHits[1]+' is the formula of the season. A contrast of textures makes it feel current.</p>';
 const SILH={0:"Silhouette guide: a long, straight line keeps heavy layers from looking bulky.",1:"Silhouette guide: shorter-to-mid outerwear with a clean bottom balances the look. Light layers adjust the warmth without puffiness, even in a mild winter.",2:"Silhouette guide: give one side room — compact on top and wide below, or the reverse — for this season's balance.",3:"Silhouette guide: a light outer layer with a deep-toned bottom keeps the look tidy."};
-if(hasWx&&!studentWeekday&&SILH[band])notes+='<p class="note">'+SILH[band]+'</p>';
 if(rainy)notes+='<p class="note">Rain gear: a water-repellent layer and a folding umbrella are added.'+(cat==="thunder"?" If there are signs of lightning, put safety first: take shelter in a sturdy building rather than relying on an umbrella.":"")+'</p>';
 if(hasWx&&cat==="snow")notes+='<p class="note">Snow day: footing can be slippery. Choose non-slip soles; a hat or hood serves better than an umbrella.</p>';
 if(hasWx&&cat==="sun"&&band>=5)notes+='<p class="note">A hot, sunny day. Don\'t forget UV protection and water.</p>';
 if(hasWx&&w.wind&&w.wind.indexOf("strong")>=0)notes+='<p class="note">A windy day. A windproof outer layer is recommended.</p>';
-if(gapAdd)notes+='<p class="note">Cold mornings and evenings: the feel changes by about two steps between midday and the ends of the day. An easy layer has been added.</p>';
-else if(gapNote)notes+='<p class="note">Cold mornings and evenings: a large gap from the day\'s low. If you leave early or return late, dress one step warmer.</p>';
 document.getElementById("dNotes").innerHTML=notes;
-document.getElementById("dTrend").textContent=trendHits.length?("Trending now ("+SEASON_NAME[season]+"): "+trendHits.slice(0,3).join(", ")+". Trending pieces are picked from this season's products."):TREND[band];
+let memo="";
+memo+='<p class="note">'+(trendHits.length?("Season trend memo: this season's trending pieces are "+trendHits.slice(0,3).join(", ")+"."):TREND[band])+'</p>';
+if(trendHits.length>=2)memo+='<p class="note">This season\'s pairing: '+trendHits[0]+' + '+trendHits[1]+' is the formula of the season. A contrast of textures makes it feel current.</p>';
+if(hasWx&&!studentWeekday&&SILH[band])memo+='<p class="note">'+SILH[band]+'</p>';
+if(gapAdd)memo+='<p class="note">Cold mornings and evenings: the feel changes by about two steps between midday and the ends of the day. An easy layer has been added.</p>';
+else if(gapNote)memo+='<p class="note">Cold mornings and evenings: a large gap from the day\'s low. If you leave early or return late, dress one step warmer.</p>';
+document.getElementById("dMemo").innerHTML=memo;
 const tsec=document.getElementById("trendstrip");const tstr=document.getElementById("tStrip");
 if(tsec&&tstr){let showPool=poolItems;if(!showPool.length){const _pl=(TREND_POOL[season]||[]).filter(p=>!p[3]||p[3]===prefs.gender);let _bd=null;_pl.forEach(p=>{const d=band<p[1]?p[1]-band:(band>p[2]?band-p[2]:0);if(_bd===null||d<_bd)_bd=d;});showPool=_pl.filter(p=>{const d=band<p[1]?p[1]-band:(band>p[2]?band-p[2]:0);return d===_bd;});}if(showPool.length){tsec.style.display="";tstr.innerHTML=showPool.map(function(p){return '<a class="tcard" target="_blank" rel="noopener" href="'+shopURL(p[0])+'">'+'<span class="tname">'+p[0]+'</span><span class="ttag">Trending</span><span class="tgo">Shop ＞</span></a>';}).join("");const tnote=document.getElementById("tStripNote");if(tnote)tnote.textContent="Trending items are chosen from "+TREND_META[season].src+" (reviewed "+TREND_META[season].checked.slice(0,4)+"-"+TREND_META[season].checked.slice(5,7)+").";}else{tsec.style.display="none";}}
 commitHeader({cityId:c.id,city:H_city,side:H_side,wx:H_wx,proxy:H_proxy});
