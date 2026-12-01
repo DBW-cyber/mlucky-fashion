@@ -399,9 +399,9 @@ header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:n
 <div class="dzr">
 <p class="big" id="dTitle" style="margin:12px 0 2px"></p>
 <p style="margin:0"><span class="tag" id="dBand"></span></p>
+<div id="dMemo"></div>
 <div class="icards" id="dItems"></div>
 <div id="dNotes"></div>
-<p class="note" id="dTrend"></p>
 </div>
 <section class="card" id="trendstrip">
 <h2>今季の流行アイテム</h2>
@@ -830,18 +830,19 @@ if(studentWeekday)notes+='<p class="note">平日は制服が前提です。制�
 if(isStudent()&&autoDay()==="holiday")notes+='<p class="note">今日は休日なので私服コーデです。大手各社の実際の商品から選べる、具体的な組み合わせにしています。</p>';
 if(isSenior())notes+='<p class="note">シニアの配慮：軽くて前開きの羽織、滑りにくい靴底、体温調節しやすい重ね着を優先しています。</p>';
 if(!hasWx&&wxFailed)notes+='<p class="note">天気データを取得できなかったため、季節の目安で表示しています。通信環境のよい場所で開き直すと、実況に合わせて更新されます。</p>';
-if(trendHits.length)notes+='<p class="note">「今季流行」と記した単品は、'+TREND_META[season].src+'から選んでいます（'+TREND_META[season].checked.slice(0,4)+'年'+parseInt(TREND_META[season].checked.slice(5,7),10)+'月確認）。</p>';
-if(trendHits.length>=2)notes+='<p class="note">今日の合わせ方：「'+trendHits[0]+'」と「'+trendHits[1]+'」を組み合わせた、今季らしい装いです。</p>';
 const SILH={0:"ロング丈で縦のラインを意識すると、厚着でも重く見えません。",1:"アウターは短め〜ミドル丈、ボトムはすっきりさせるとバランスが取れます。薄手の重ね着で調整すると、暖冬でも着膨れしません。",2:"上下どちらかにゆとりを持たせる（上はコンパクト／下はワイド、など）と、今季のバランスになります。",3:"軽いアウターに引き締め色のボトムを合わせると、だらしなく見えません。"};
-if(hasWx&&!studentWeekday&&SILH[band])notes+='<p class="note">シルエットの目安：'+SILH[band]+'</p>';
 if(rainy)notes+='<p class="note">雨の備え：撥水素材の羽織と折りたたみ傘を足しています。'+(cat==="thunder"?"雷の兆候があるときは、傘よりもまず安全な建物への避難を優先してください。":"")+'</p>';
 if(hasWx&&cat==="snow")notes+='<p class="note">雪の備え：足元が滑りやすい日です。滑りにくい靴底を選び、傘より帽子・フードがおすすめです。</p>';
 if(hasWx&&cat==="sun"&&band>=5)notes+='<p class="note">晴れて暑い日です。UV対策と水分補給を忘れずに。</p>';
 if(hasWx&&w.wind&&w.wind.indexOf("強く")>=0)notes+='<p class="note">風の強い日です。防風素材の羽織がおすすめです。</p>';
-if(gapAdd)notes+='<p class="note">朝晩の冷え込み：昼と朝晩で体感が2段階ほど変わる日です。脱ぎ着できる重ね着を1枚足しています。</p>';
-else if(gapNote)notes+='<p class="note">朝晩の冷え込み：最低気温との差が大きい日です。出発が早い・帰りが遅い場合は1段階厚くしてください。</p>';
 document.getElementById("dNotes").innerHTML=notes;
-document.getElementById("dTrend").textContent=trendHits.length?("今季の流行メモ：今季（"+SEASON_NAME[season]+"）の要素は「"+trendHits.slice(0,3).join("」「")+"」です。流行単品は当季の商品から選定しています。"):TREND[band];
+let memo="";
+memo+='<p class="note">'+(trendHits.length?("今季の流行メモ：今季（"+SEASON_NAME[season]+"）の要素は「"+trendHits.slice(0,3).join("」「")+"」です。"):TREND[band])+'</p>';
+if(trendHits.length>=2)memo+='<p class="note">今日の合わせ方：「'+trendHits[0]+'」と「'+trendHits[1]+'」を組み合わせた、今季らしい装いです。</p>';
+if(hasWx&&!studentWeekday&&SILH[band])memo+='<p class="note">シルエットの目安：'+SILH[band]+'</p>';
+if(gapAdd)memo+='<p class="note">朝晩の冷え込み：昼と朝晩で体感が2段階ほど変わる日です。脱ぎ着できる重ね着を1枚足しています。</p>';
+else if(gapNote)memo+='<p class="note">朝晩の冷え込み：最低気温との差が大きい日です。出発が早い・帰りが遅い場合は1段階厚くしてください。</p>';
+document.getElementById("dMemo").innerHTML=memo;
 const tsec=document.getElementById("trendstrip");const tstr=document.getElementById("tStrip");
 if(tsec&&tstr){let showPool=poolItems;if(!showPool.length){const _pl=(TREND_POOL[season]||[]).filter(p=>!p[3]||p[3]===prefs.gender);let _bd=null;_pl.forEach(p=>{const d=band<p[1]?p[1]-band:(band>p[2]?band-p[2]:0);if(_bd===null||d<_bd)_bd=d;});showPool=_pl.filter(p=>{const d=band<p[1]?p[1]-band:(band>p[2]?band-p[2]:0);return d===_bd;});}if(showPool.length){tsec.style.display="";tstr.innerHTML=showPool.map(function(p){return '<a class="tcard" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q='+encodeURIComponent(shopQ(p[0]))+'">'+'<span class="tname">'+p[0]+'</span><span class="ttag">今季流行</span><span class="tgo">探す ＞</span></a>';}).join("");const tnote=document.getElementById("tStripNote");if(tnote)tnote.textContent="「今季流行」の単品は、"+TREND_META[season].src+"から選んでいます（"+TREND_META[season].checked.slice(0,4)+"年"+parseInt(TREND_META[season].checked.slice(5,7),10)+"月確認）。";}else{tsec.style.display="none";}}
 commitHeader({cityId:c.id,city:H_city,side:H_side,wx:H_wx,proxy:H_proxy});
