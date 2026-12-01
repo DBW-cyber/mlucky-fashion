@@ -337,6 +337,8 @@ header{position:sticky;top:0;z-index:300;background:#fff;color:#111;box-shadow:n
 
 .dzl,.dzr{display:contents}
 @media (max-width:1023.98px){#detail #trendstrip{margin:53.5px -2px -32px}}
+/* v117: モバイルでは性別ボールを天気行の下の独立行（右寄せ）へ行内フロー化し、都市行の風テキストとの重なりを解消（PCは不変） */
+@media (max-width:1023.98px){.wxhead .hdduo{position:relative;top:auto!important;right:auto;margin:4px 0 0 auto}}
 @media (min-width:1024px){header{max-width:1440px;padding:0 28px}main{max-width:1440px;padding:14px 28px 16px}footer{max-width:1440px;padding:6px 28px 30px}#detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:44px;align-items:start}.dzl,.dzr{display:block;min-width:0}#detail #trendstrip{grid-column:1/-1;margin-top:28px}#trendstrip .tstrip{justify-content:safe center}.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
