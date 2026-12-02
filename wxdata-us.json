@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-01T20:37:48.223704+00:00",
+ "generatedAt": "2026-12-02T02:38:18.603819+00:00",
  "date": "2026-12-01",
  "cities": {
   "newyork": {
-   "issuedMs": 1796151048000,
-   "issuedTxt": "Dec 01, 01:50 PM",
+   "issuedMs": 1796167226000,
+   "issuedTxt": "Dec 01, 06:20 PM",
    "localDate": "2026-12-01",
    "label": "Mostly clear",
    "label2": "Clear",
@@ -14,12 +14,12 @@
    "tmin2": 6,
    "pop": 0,
    "pop2": 2,
-   "wind": "NW wind, light (9 mph)",
+   "wind": "NW wind, light (6 mph)",
    "tsrc": "nws"
   },
   "losangeles": {
-   "issuedMs": 1796151522000,
-   "issuedTxt": "Dec 01, 10:58 AM",
+   "issuedMs": 1796178057000,
+   "issuedTxt": "Dec 01, 06:20 PM",
    "localDate": "2026-12-01",
    "label": "Rain",
    "label2": "Rain",
@@ -29,12 +29,12 @@
    "tmin2": 12,
    "pop": 100,
    "pop2": 81,
-   "wind": "SE wind, strong (20 mph)",
+   "wind": "NE wind, moderate (15 mph)",
    "tsrc": "nws"
   },
   "chicago": {
-   "issuedMs": 1796156681000,
-   "issuedTxt": "Dec 01, 02:24 PM",
+   "issuedMs": 1796176799000,
+   "issuedTxt": "Dec 01, 07:59 PM",
    "localDate": "2026-12-01",
    "label": "Mostly clear",
    "label2": "Partly cloudy",
@@ -44,12 +44,12 @@
    "tmin2": 8,
    "pop": 0,
    "pop2": 0,
-   "wind": "SSE wind, moderate (10 mph)",
+   "wind": "S wind, moderate (10 mph)",
    "tsrc": "nws"
   },
   "houston": {
-   "issuedMs": 1796151253000,
-   "issuedTxt": "Dec 01, 12:54 PM",
+   "issuedMs": 1796171947000,
+   "issuedTxt": "Dec 01, 06:39 PM",
    "localDate": "2026-12-01",
    "label": "Clear",
    "label2": "Fog",
@@ -59,12 +59,12 @@
    "tmin2": 19,
    "pop": 0,
    "pop2": 41,
-   "wind": "S wind, light (5 mph)",
+   "wind": "SE wind, light (5 mph)",
    "tsrc": "nws"
   },
   "phoenix": {
-   "issuedMs": 1796151698000,
-   "issuedTxt": "Dec 01, 12:01 PM",
+   "issuedMs": 1796176772000,
+   "issuedTxt": "Dec 01, 06:59 PM",
    "localDate": "2026-12-01",
    "label": "Cloudy",
    "label2": "Thunderstorm",
@@ -78,8 +78,8 @@
    "tsrc": "nws"
   },
   "seattle": {
-   "issuedMs": 1796150026000,
-   "issuedTxt": "Dec 01, 10:33 AM",
+   "issuedMs": 1796152522000,
+   "issuedTxt": "Dec 01, 11:15 AM",
    "localDate": "2026-12-01",
    "label": "Rain",
    "label2": "Cloudy",
@@ -89,12 +89,12 @@
    "tmin2": 6,
    "pop": 28,
    "pop2": 77,
-   "wind": "S wind, moderate (10 mph)",
+   "wind": "S wind, light (9 mph)",
    "tsrc": "nws"
   },
   "denver": {
-   "issuedMs": 1796153847000,
-   "issuedTxt": "Dec 01, 12:37 PM",
+   "issuedMs": 1796176195000,
+   "issuedTxt": "Dec 01, 06:49 PM",
    "localDate": "2026-12-01",
    "label": "Mostly clear",
    "label2": "Partly cloudy",
@@ -104,12 +104,12 @@
    "tmin2": 2,
    "pop": 0,
    "pop2": 82,
-   "wind": "N wind, light (5 mph)",
+   "wind": "SW wind, light (5 mph)",
    "tsrc": "nws"
   },
   "miami": {
-   "issuedMs": 1796151051000,
-   "issuedTxt": "Dec 01, 01:50 PM",
+   "issuedMs": 1796168256000,
+   "issuedTxt": "Dec 01, 06:37 PM",
    "localDate": "2026-12-01",
    "label": "Thunderstorm",
    "label2": "Showers",
@@ -117,9 +117,9 @@
    "tmin": 25,
    "tmax2": 29,
    "tmin2": 26,
-   "pop": 16,
+   "pop": 14,
    "pop2": 20,
-   "wind": "SE wind, light (6 mph)",
+   "wind": "E wind, light (5 mph)",
    "tsrc": "nws"
   }
  }
