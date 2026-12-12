@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-12T06:07:39+09:00",
+ "generatedAt": "2026-12-12T12:07:17+09:00",
  "date": "2026-12-12",
  "cities": {
   "sapporo": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
    "label": "雪",
    "label2": "雪",
    "tmax": 1,
@@ -13,13 +13,13 @@
    "tmin2": -4,
    "pop": 50,
    "pop2": 30,
-   "wind": "北の風　後　北西の風",
+   "wind": "北西の風",
    "tsrc": "jma"
   },
   "sendai": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
-   "label": "にわか雨",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
+   "label": "雨",
    "label2": "くもり",
    "tmax": 7,
    "tmin": 3,
@@ -31,9 +31,9 @@
    "tsrc": "jma"
   },
   "tokyo": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
-   "label": "くもり",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
+   "label": "晴れ時々くもり",
    "label2": "にわか雨",
    "tmax": 15,
    "tmin": 9,
@@ -41,26 +41,26 @@
    "tmin2": 6,
    "pop": 20,
    "pop2": 60,
-   "wind": "北東の風　後　北の風",
+   "wind": "北東の風",
    "tsrc": "jma"
   },
   "nagoya": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
-   "label": "晴れ時々くもり",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
+   "label": "晴れ",
    "label2": "くもり",
-   "tmax": 17,
+   "tmax": 18,
    "tmin": 10,
    "tmax2": 14,
    "tmin2": 8,
-   "pop": 10,
+   "pop": 0,
    "pop2": 40,
    "wind": "北西の風",
    "tsrc": "jma"
   },
   "kyoto": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
    "label": "晴れ時々くもり",
    "label2": "にわか雨",
    "tmax": 17,
@@ -73,8 +73,8 @@
    "tsrc": "jma"
   },
   "osaka": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
    "label": "晴れ時々くもり",
    "label2": "にわか雨",
    "tmax": 17,
@@ -87,22 +87,22 @@
    "tsrc": "jma"
   },
   "fukuoka": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
    "label": "晴れ時々くもり",
    "label2": "雨",
    "tmax": 15,
    "tmin": 10,
    "tmax2": 15,
    "tmin2": 9,
-   "pop": 10,
+   "pop": 0,
    "pop2": 80,
    "wind": "北の風",
    "tsrc": "jma"
   },
   "naha": {
-   "issuedMs": 1797019200000,
-   "issuedTxt": "12日5時",
+   "issuedMs": 1797040800000,
+   "issuedTxt": "12日11時",
    "label": "くもり",
    "label2": "にわか雨",
    "tmax": 23,
